@@ -1,172 +1,237 @@
 """
-OrdinalMK — Prospección: outreach B2B legal.
+OrdinalMK — Prospección: outreach B2B blindado.
 
-Envía correo frío SOLO a prospectos APROBADOS por un humano, con:
-  - Personalización por negocio (IA si hay credenciales; si no, plantilla).
-  - Identidad del remitente + OPT-OUT en CADA correo (obligatorio, se añade en
-    código — no se delega a la IA).
-  - Dominio de envío dedicado (sender.from_email) para no quemar tu dominio.
-  - Tope de volumen/día (entregabilidad + legal).
+Cómo se envía hoy (nada de esto corre solo; el dueño lo prende):
 
-Envía vía engine.distribution.email_sender (Resend con fallback a cola). Marca
-cada prospecto como 'contactado'. Nunca escribe a prospectos 'nuevo' (puerta
-humana): primero se aprueban.
+  aprobado ──► chequeo previo de la cuenta (preflight) ──► por cada lead:
+       lista de bajas ─► reglas del país ─► verificación del correo ─►
+       texto honesto en su idioma ─► se mete a la campaña de Instantly
+       (Instantly envía desde buzones en un dominio aparte, con warmup, baja
+       de un clic, rotación y freno por respuestas)
+
+El chequeo previo se niega a enviar si falta CUALQUIERA de estas cosas:
+  - prospecting.send_enabled: true (interruptor del dueño)
+  - provider: instantly (Resend está prohibido para esto: su política lo veta)
+  - INSTANTLY_API_KEY y una campaña por país (INSTANTLY_CAMPAIGN_MX, ...)
+  - lista de bajas en Supabase (no en archivos que se borran)
+  - verificador de correos (ZeroBounce o MillionVerifier)
+  - dominio de envío distinto del dominio de la marca
+  - domicilio postal completo y aviso de privacidad del remitente
+  - warmup cumplido (warmup.py) y proyecto sin pausa del freno (guard.py)
+
+Con dry_run=True hace todo menos llamar a Instantly y al verificador, y
+devuelve el plan: a quién se le escribiría y por qué a los demás no.
 """
 
 import os
 import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from engine.prospecting import icp as icp_mod
-from engine.prospecting import store
-from engine.distribution.email_sender import send as email_send, QUEUE_DIR
+from engine.prospecting import store, suppression, compliance, verify, warmup, guard
+from engine.prospecting import messages, sender_instantly as inst
+from engine.prospecting import supa
 
-CONTENT_MODEL = os.environ.get("ORDINALMK_CONTENT_MODEL", "claude-opus-4-8")
-
-
-def _ai_available() -> bool:
-    try:
-        import anthropic  # noqa: F401
-    except ImportError:
-        return False
-    return bool(os.environ.get('ANTHROPIC_API_KEY')
-               or os.environ.get('ANTHROPIC_AUTH_TOKEN')
-               or os.environ.get('ANTHROPIC_PROFILE'))
+FORBIDDEN_PROVIDERS = {'resend': 'la política de uso de Resend prohíbe el correo frío',
+                       'google_workspace': 'la política de Google Workspace prohíbe correo '
+                                           'comercial masivo no solicitado',
+                       'gmail': 'la política de Google prohíbe correo comercial masivo no solicitado'}
 
 
-def _cta_link(config: dict, lang: str) -> str:
-    land = (config.get('landing') or {}).get(lang, {})
-    return land.get('cta_link') or f"https://{(config.get('domain') or '').strip('/')}/"
+def _brand_domain(config: dict) -> str:
+    return (config.get('domain') or '').replace('https://', '').replace('http://', '').strip('/').lower()
 
 
-def _footer(sender: dict) -> str:
-    """Identidad + opt-out — SIEMPRE presente (cumplimiento legal)."""
-    company = sender.get('company', '')
-    address = sender.get('address', '')
-    optout = sender.get('unsubscribe', 'Responde BAJA y no vuelvo a escribirte.')
-    return f"\n\n—\n{company} · {address}\n{optout}"
-
-
-def render_outreach(prospect: dict, config: dict, icp: dict = None) -> dict:
-    icp = icp or icp_mod.get_icp(config)
-    if _ai_available():
-        try:
-            msg = _render_ai(prospect, config, icp)
-        except Exception:
-            msg = _render_template(prospect, config, icp)
-    else:
-        msg = _render_template(prospect, config, icp)
-    # El opt-out/identidad SIEMPRE se añade en código (no se confía a la IA)
-    msg['body'] = msg['body'].rstrip() + _footer(icp['sender'])
-    return msg
-
-
-def _render_template(prospect: dict, config: dict, icp: dict) -> dict:
-    brand = config.get('name', 'Nosotros')
-    concept = config.get('concept', '')
-    lang = icp['language']
-    name = prospect.get('name', '') or 'tu negocio'
-    cta = _cta_link(config, lang)
-    subject = f"{name}: automatiza tu operación con IA que respeta tus datos"
-    body = (f"Hola, equipo de {name}:\n\n"
-            f"En {brand} ayudamos a negocios como el suyo a automatizar tareas "
-            f"({concept.lower()}). Lo distinto: nuestra IA corre en su propio "
-            f"equipo, así sus datos nunca salen a la nube.\n\n"
-            f"¿Le muestro cómo en una prueba gratuita? {cta}")
-    return {'subject': subject, 'body': body}
-
-
-def _render_ai(prospect: dict, config: dict, icp: dict) -> dict:
-    import anthropic
-    import json as _json
-    client = anthropic.Anthropic()
-    brand = config.get('name', '')
-    lang = icp['language']
-    system = (f"Eres un vendedor B2B de {brand}. Escribes en '{lang}' un correo frío "
-              f"BREVE (4-6 líneas), personalizado al negocio, tono {config.get('governance',{}).get('brand_voice','profesional y directo')}. "
-              f"Nada de spam ni exageraciones. Devuelves SOLO JSON: {{subject, body}}. "
-              f"No incluyas despedida ni firma (se añaden aparte).")
-    user = (f"Negocio: {prospect.get('name','')} ({prospect.get('query','')}).\n"
-            f"Marca: {brand} — {config.get('concept','')}. Foso: IA local, los datos "
-            f"del cliente no salen de su equipo.\n"
-            f"CTA hacia: {_cta_link(config, lang)}\n"
-            f"Escribe el correo frío.")
-    resp = client.messages.create(model=CONTENT_MODEL, max_tokens=800,
-                                  system=system, messages=[{"role": "user", "content": user}])
-    text = "".join(b.text for b in resp.content if b.type == "text").strip()
-    text = text.strip('`')
-    if text.startswith('json'):
-        text = text[4:]
-    data = _json.loads(text)
-    return {'subject': data['subject'], 'body': data['body']}
+def preflight(config: dict, dry_run: bool = False, today: date = None) -> dict:
+    """Revisa que la cuenta esté blindada. {'ok', 'problems', 'cap'}"""
+    icp = icp_mod.get_icp(config)
+    sender = icp['sender']
+    problems = []
+    if not icp['send_enabled']:
+        problems.append('envío apagado (prospecting.send_enabled: false)')
+    prov = icp['provider']
+    if prov in FORBIDDEN_PROVIDERS:
+        problems.append(f'proveedor {prov} no permitido: {FORBIDDEN_PROVIDERS[prov]}')
+    elif prov != 'instantly':
+        problems.append("falta prospecting.provider: instantly")
+    sdom = (icp['sending'].get('domain') or '').lower()
+    brand = _brand_domain(config)
+    if not sdom:
+        problems.append('falta prospecting.sending.domain (dominio de envío aparte)')
+    elif brand and (sdom == brand or sdom.endswith('.' + brand)):
+        problems.append(f'el dominio de envío no puede ser {brand} ni un subdominio suyo')
+    if len((sender.get('address') or '').split(',')) < 3:
+        problems.append('falta domicilio postal completo (prospecting.sender.address)')
+    if not sender.get('privacy_url'):
+        problems.append('falta aviso de privacidad (prospecting.sender.privacy_url)')
+    wanted = [c for c in icp['countries'] if c in compliance.contactable_countries()]
+    blocked = [c for c in icp['countries'] if c not in compliance.contactable_countries()]
+    if blocked:
+        problems.append(f'países que no se pueden contactar en frío: {", ".join(blocked)} '
+                        f'(quítalos de prospecting.countries)')
+    if not wanted:
+        problems.append('ningún país contactable en prospecting.countries')
+    if not dry_run:
+        if not inst.available():
+            problems.append('falta INSTANTLY_API_KEY')
+        missing = [c for c in wanted if not inst.campaign_for(c)]
+        if missing:
+            problems.append('falta campaña de Instantly para: ' +
+                            ', '.join(f'INSTANTLY_CAMPAIGN_{c}' for c in missing))
+        if not supa.available():
+            problems.append('la lista de bajas no está en Supabase '
+                            '(SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY)')
+        if not verify.provider():
+            problems.append('falta verificador (ZEROBOUNCE_API_KEY o MILLIONVERIFIER_API_KEY)')
+    cap = warmup.daily_cap(icp['sending'], today=today, hard_cap=icp['max_emails_per_day'])
+    if cap['cap'] == 0:
+        problems.append(f"warmup: {cap['reason']}")
+    return {'ok': not problems, 'problems': problems, 'cap': cap['cap'],
+            'countries': wanted}
 
 
 def send_to_approved(project_id: str, config: dict, base: Path = None,
-                     queue_dir: Path = QUEUE_DIR) -> dict:
-    """Envía a los prospectos APROBADOS (respeta tope/día). Marca 'contactado'."""
-    icp = icp_mod.get_icp(config)
-    sender = icp['sender']
-    if not sender.get('from_email'):
-        return {'error': 'falta sender.from_email (dominio de envío dedicado)'}
-
+                     dry_run: bool = None, today: date = None, **_ignored) -> dict:
+    """Mete a Instantly los prospectos APROBADOS que pasan todos los filtros."""
+    if dry_run is None:
+        dry_run = os.getenv('ORDINALMK_DRY_RUN') == '1'
     kwargs = {'base': base} if base else {}
-    approved = store.by_status(project_id, 'aprobado', **kwargs)
-    cap = icp['max_emails_per_day']
-    batch = approved[:cap]
+    icp = icp_mod.get_icp(config)
+    pf = preflight(config, dry_run=dry_run, today=today)
+    if not pf['ok'] and not dry_run:
+        return {'project': project_id, 'error': 'envío bloqueado', 'problems': pf['problems']}
 
-    sent = queued = 0
-    from_addr = f"{sender['from_name']} <{sender['from_email']}>"
-    for p in batch:
-        to = (p.get('email') or '').strip()
-        if not to:
+    st = guard.get_state(project_id)
+    if st.get('paused'):
+        return {'project': project_id, 'error': f"prospección en pausa: {st.get('reason')}"}
+
+    approved = store.by_status(project_id, 'aprobado', **kwargs)
+    cap = pf['cap'] if pf['cap'] else (5 if dry_run else 0)
+    plan, skipped, by_campaign = [], [], {}
+    for p in approved:
+        if len(plan) >= cap:
+            break
+        email = (p.get('email') or '').strip().lower()
+        why = []
+        if suppression.is_suppressed(email):
+            why.append('está en la lista de bajas')
+        c = compliance.check(p, icp['sender'])
+        if c['country'] and c['country'] not in pf['countries']:
+            why.append(f"{c['country']} no está en prospecting.countries")
+        why += c['reasons']
+        msg = messages.render(p, icp['offer'])
+        why += msg.get('reasons', [])
+        if not why and not dry_run:
+            v = verify.verify(email)
+            decision = verify.decide(v['status'], icp['allow_catch_all']) \
+                if v['decision'] not in ('unverified',) else 'unverified'
+            if decision == 'never':
+                suppression.add(email, 'rebote', source=f"verificador:{v['status']}")
+                why.append(f"correo inválido ({v['status']})")
+            elif decision != 'send':
+                why.append(f"correo sin verificar ({v['status']})")
+        if why:
+            skipped.append({'email': email, 'reasons': why})
+            if any('bajas' in w or 'no se contacta' in w or 'Prohib' in w or 'prohib' in w
+                   for w in why):
+                store.update_status(project_id, p.get('key') or email, 'descartado', **kwargs)
             continue
-        msg = render_outreach(p, config, icp)
-        res = email_send(to, msg['subject'], msg['body'], from_addr, queue_dir=queue_dir)
-        store.update_status(project_id, p.get('key') or to, 'contactado', **kwargs)
-        if res.get('sent'):
-            sent += 1
-        elif res.get('queued'):
-            queued += 1
-    return {'project': project_id, 'aprobados': len(approved),
-            'enviados': sent, 'encolados': queued, 'tope_dia': cap}
+        plan.append(p)
+        by_campaign.setdefault(c['country'], []).append(inst.lead_payload(p, msg))
+
+    result = {'project': project_id, 'aprobados': len(approved), 'tope_dia': cap,
+              'listos': len(plan), 'omitidos': skipped, 'dry_run': dry_run,
+              'problemas_cuenta': pf['problems']}
+    if dry_run:
+        result['muestra'] = [l for ls in by_campaign.values() for l in ls][:3]
+        return result
+
+    sent = 0
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%d')
+    for country, leads in by_campaign.items():
+        res = inst.add_leads(inst.campaign_for(country), leads,
+                             idempotency_key=f'{project_id}-{country}-{stamp}-{len(leads)}')
+        sent += len(leads)
+        result.setdefault('instantly', {})[country] = res
+    for p in plan:
+        store.update_status(project_id, p.get('key') or p['email'], 'contactado', **kwargs)
+    result['enviados_a_instantly'] = sent
+    return result
+
+
+def check_health(project_id: str, config: dict) -> dict:
+    """Trae bajas/rebotes de Instantly a Supabase y pausa si se pasan umbrales."""
+    icp = icp_mod.get_icp(config)
+    synced = suppression.sync_from_instantly()
+    worst = None
+    for c in icp['countries']:
+        cid = inst.campaign_for(c)
+        if not cid:
+            continue
+        ev = guard.evaluate(inst.campaign_counts(cid), icp['guard'])
+        if ev['pause']:
+            worst = f'{c}: {ev["reason"]}'
+            break
+    if worst:
+        guard.set_paused(project_id, True, worst)
+    return {'synced': synced, 'paused': bool(worst), 'reason': worst or 'ok'}
 
 
 if __name__ == "__main__":
     import tempfile, shutil
+    for k in ('SUPABASE_URL', 'INSTANTLY_API_KEY', 'ZEROBOUNCE_API_KEY', 'MILLIONVERIFIER_API_KEY'):
+        os.environ.pop(k, None)
     tmp = Path(tempfile.mkdtemp(prefix='outreach_'))
     try:
-        cfg = {
-            'name': 'TuIAlista', 'domain': 'tuialista.com', 'primary_language': 'es',
-            'concept': 'agentes de IA locales para tu negocio',
-            'landing': {'es': {'cta_link': 'https://tuialista.com/catalogo/'}},
-            'prospecting': {'enabled': True, 'max_emails_per_day': 2,
-                            'sender': {'from_name': 'TuIAlista', 'from_email': 'hola@mail.tuialista.com',
-                                       'company': 'TuIAlista', 'address': 'México',
-                                       'unsubscribe': 'Responde BAJA y no te escribo más.'}},
-        }
-        # 1) render incluye SIEMPRE opt-out + identidad + nombre del negocio
-        m = render_outreach({'name': 'Despacho López', 'query': 'despacho contable'}, cfg)
-        print('asunto:', m['subject'])
-        assert 'Despacho López' in m['subject'] or 'Despacho López' in m['body']
-        assert 'BAJA' in m['body'] and 'TuIAlista · México' in m['body'], 'opt-out + identidad obligatorios'
+        cfg = {'name': 'TuIAlista', 'domain': 'tuialista.com', 'primary_language': 'es',
+               'prospecting': {
+                   'enabled': True, 'send_enabled': False, 'provider': 'resend',
+                   'countries': ['MX', 'DE'], 'max_emails_per_day': 25,
+                   'sending': {'domain': 'mail.tuialista.com'},
+                   'sender': {'from_name': 'Edgar', 'company': 'TuIAlista', 'address': 'México'},
+                   'offer': {'es': {'hook': 'revisar los XML del mes',
+                                    'pitch': 'TuIAlista revisa en su computadora los XML del mes.'}}}}
+        pf = preflight(cfg)
+        txt = ' | '.join(pf['problems'])
+        for must in ('send_enabled', 'resend', 'subdominio', 'domicilio', 'privacidad',
+                     'DE', 'INSTANTLY_API_KEY', 'Supabase', 'verificador', 'warmup'):
+            assert must in txt, (must, txt)
+        print('preflight bloquea:', len(pf['problems']), 'problemas')
 
-        # 2) send_to_approved: solo aprobados, respeta tope, marca contactado, encola sin key
+        good = dict(cfg)
+        good['prospecting'] = dict(cfg['prospecting'], send_enabled=True, provider='instantly',
+                                   countries=['MX'],
+                                   sending={'domain': 'tuialista-equipo.com',
+                                            'domain_ready_since': '2027-01-01', 'mailboxes': 2},
+                                   sender={'from_name': 'Edgar', 'company': 'TuIAlista',
+                                           'address': 'Calle 1 #2, Col. Centro, 06000 CDMX, México',
+                                           'privacy_url': 'https://tuialista.com/legal/privacidad/'})
+        pf2 = preflight(good, dry_run=True, today=date(2027, 3, 1))
+        assert pf2['ok'], pf2
+
         base = tmp / 'prospects'
+        prov = {'source_type': 'denue_inegi', 'source_url': 'DENUE', 'collected_at': '2027-03-01'}
         store.add_prospects('demo', [
-            {'name': 'A', 'email': 'contacto@a.mx', 'website': 'https://a.mx'},
-            {'name': 'B', 'email': 'info@b.mx', 'website': 'https://b.mx'},
-            {'name': 'C', 'email': 'hola@c.mx', 'website': 'https://c.mx'},
+            {'name': 'Despacho A', 'email': 'contacto@a.mx', 'website': 'https://a.mx',
+             'country': 'MX', 'category': 'contabilidad', 'provenance': prov},
+            {'name': 'Kanzlei B', 'email': 'info@b.de', 'website': 'https://b.de',
+             'country': 'DE', 'category': 'Steuerberater', 'provenance': prov},
+            {'name': 'Juan', 'email': 'juan@gmail.com', 'website': 'https://c.mx',
+             'country': 'MX', 'category': 'contabilidad', 'provenance': prov},
         ], base=base)
-        for k in ('contacto@a.mx', 'info@b.mx', 'hola@c.mx'):
+        for k in ('contacto@a.mx', 'info@b.de', 'juan@gmail.com'):
             store.update_status('demo', k, 'aprobado', base=base)
-        out = send_to_approved('demo', cfg, base=base, queue_dir=tmp / 'q')
-        print('outreach:', out)
-        assert out['encolados'] == 2, 'respeta tope de 2/día'
-        contactados = store.by_status('demo', 'contactado', base=base)
-        assert len(contactados) == 2
-        print('OK: opt-out/identidad siempre + solo aprobados + tope/día + marca contactado')
+        out = send_to_approved('demo', good, base=base, dry_run=True, today=date(2027, 3, 1))
+        assert out['listos'] == 1, out
+        assert {s['email'] for s in out['omitidos']} == {'info@b.de', 'juan@gmail.com'}
+        assert out['muestra'][0]['email'] == 'contacto@a.mx'
+        print('dry-run: 1 listo, 2 omitidos con razón')
+        blocked = send_to_approved('demo', cfg, base=base, dry_run=False)
+        assert blocked.get('error') == 'envío bloqueado'
+        print('OK: preflight blindado + filtros por lead + nada sale sin cuenta completa')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

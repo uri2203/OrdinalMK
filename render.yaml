@@ -20,7 +20,7 @@ services:
     envVars:
       - key: SECRET_KEY
         generateValue: true
-      - key: ORDINALMK_PANEL_PASSWORD   # contraseña del panel (ponla fuerte)
+      - key: ORDINALMK_PANEL_PASSWORD   # OBLIGATORIA, mínimo 12 caracteres; sin ella nadie entra
         sync: false
       - key: ANTHROPIC_API_KEY          # contenido con IA
         sync: false

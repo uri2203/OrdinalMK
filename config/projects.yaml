@@ -578,12 +578,13 @@ projects:
       # Sin promesas de privacidad absolutas: hoy algunas funciones usan IA externa.
       offer:
         es:
-          hook: "revisar su carpeta de facturas en minutos"
-          # Verificado contra tuialista main (be1c2dc, agente de Facturas, receta
-          # "Revisa mis facturas del mes"): lee XML del SAT y PDF en la PC, sin IA,
-          # y saca descuadres de totales, duplicados y vencimientos. NO cruza
-          # complementos de pago por UUID: no prometerlo aquí.
-          pitch: "TuIAlista es un programa que corre en la computadora del despacho: lee su carpeta de facturas (XML del SAT o PDF) y le entrega un Excel con los totales que no cuadran, las facturas duplicadas y lo que está por vencer. ¿Le interesa que le mande una prueba?"
+          hook: "revisar las facturas del mes en minutos"
+          # Verificado contra tuialista PR #31 (agente de Facturas, «Revisa mis
+          # facturas del mes»): filtra por mes, cruza cada PPD con sus
+          # complementos de pago por UUID y marca descuadres y duplicados, en la
+          # PC y sin IA. Mientras el PR #31 no esté publicado en el instalador,
+          # NO encender el envío con este texto.
+          pitch: "TuIAlista es un programa que corre en la computadora del despacho: revisa las facturas XML del mes, cruza cada factura PPD con sus complementos de pago y le marca lo que no cuadra. ¿Le interesa que le mande una prueba?"
 
     # SEO — keywords objetivo por idioma (alimentan inteligencia + recomendaciones)
     seo:

@@ -520,6 +520,12 @@ Sitemap: https://{config['domain']}/sitemap_index.xml
             domain = (config.get('domain') or '').strip('/')
             dry = os.getenv('ORDINALMK_DRY_RUN') == '1'
 
+            # `auto_deploy: false` apaga la publicacion de ESE proyecto sin
+            # tener que borrar su bloque deploy. La clave ya estaba en
+            # projects.yaml desde el principio, pero no la leia nadie.
+            if not deploy_config.get('auto_deploy', True):
+                return {'status': 'skipped', 'message': 'auto_deploy: false en projects.yaml'}
+
             if not repo or not domain:
                 return {'status': 'skipped', 'message': 'sin github_repo/domain'}
 

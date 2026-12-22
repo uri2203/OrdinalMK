@@ -99,7 +99,12 @@ def build_internal_links(project_id: str, config: dict = None, max_links: int = 
                 f'<li><a href="{_article_url(domain, lp, lang, b["slug"])}">{b["title"]}</a></li>'
                 for b in related)
             is_pillar = (a['slug'] == pillar)
-            nav = (f'<nav class="related-articles"{" data-pillar=\"1\"" if is_pillar else ""} '
+            # El atributo se arma FUERA del f-string: Python 3.11 (el del
+            # workflow) no admite backslash dentro de la expresion de un
+            # f-string, y con la comilla escapada ahi el import entero
+            # reventaba con SyntaxError. Mismo HTML, sin la trampa de version.
+            pillar_attr = ' data-pillar="1"' if is_pillar else ''
+            nav = (f'<nav class="related-articles"{pillar_attr} '
                    f'aria-label="{label}"><h2>{label}</h2><ul>{items}</ul></nav>')
 
             html_path = published_root / project_id / lang / f"{a['slug']}.html"

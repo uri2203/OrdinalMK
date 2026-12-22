@@ -70,6 +70,38 @@ class MultilangLandingPageGenerator:
                             'quote': t.get('quotes', {}).get(lang, t.get('quote', ''))
                         })
             
+            # Los bloques de precios y testimonios se arman FUERA de la
+            # plantilla grande: anidar otro f''' dentro de un f''' es
+            # SyntaxError en Python 3.11 (el que fija el workflow) y reventaba
+            # el import de todo el motor. Mismo HTML, sin trampa de version.
+            _pricing_cards = ''.join(f'''
+            <div class="pricing-card">
+                <h3>{plan['name']}</h3>
+                <div class="price">{plan['price']}</div>
+                <ul style="list-style: none; margin: 16px 0; text-align: left;">
+                    {''.join(f'<li style="padding: 8px 0; color: #8b8fa3;">✓ {feat}</li>' for feat in plan.get('features', []))}
+                </ul>
+                <a href="#" class="cta">{plan.get('cta', 'Get Started')}</a>
+            </div>''' for plan in local_pricing.values())
+            _pricing_section = f'''
+    <section class="pricing">
+        <h2>{lang_content.get('pricing_title', 'Pricing')}</h2>
+        <div class="pricing-grid">
+            {_pricing_cards}
+        </div>
+    </section>''' if local_pricing else ''
+
+            _testimonial_cards = ''.join(f'''
+        <div class="testimonial">
+            <p class="quote">"{t['quote']}"</p>
+            <p class="author">— {t['name']}, {t['role']}</p>
+        </div>''' for t in local_testimonials)
+            _testimonials_section = f'''
+    <section class="testimonials">
+        <h2>{lang_content.get('testimonials_title', 'Testimonials')}</h2>
+        {_testimonial_cards}
+    </section>''' if local_testimonials else ''
+
             html = f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -208,32 +240,10 @@ class MultilangLandingPageGenerator:
     </section>
     
     <!-- Pricing -->
-    {f'''
-    <section class="pricing">
-        <h2>{lang_content.get('pricing_title', 'Pricing')}</h2>
-        <div class="pricing-grid">
-            {''.join(f'''
-            <div class="pricing-card">
-                <h3>{plan['name']}</h3>
-                <div class="price">{plan['price']}</div>
-                <ul style="list-style: none; margin: 16px 0; text-align: left;">
-                    {''.join(f'<li style="padding: 8px 0; color: #8b8fa3;">✓ {feat}</li>' for feat in plan.get('features', []))}
-                </ul>
-                <a href="#" class="cta">{plan.get('cta', 'Get Started')}</a>
-            </div>''' for plan in local_pricing.values())}
-        </div>
-    </section>''' if local_pricing else ''}
+    {_pricing_section}
     
     <!-- Testimonials -->
-    {f'''
-    <section class="testimonials">
-        <h2>{lang_content.get('testimonials_title', 'Testimonials')}</h2>
-        {''.join(f'''
-        <div class="testimonial">
-            <p class="quote">"{t['quote']}"</p>
-            <p class="author">— {t['name']}, {t['role']}</p>
-        </div>''' for t in local_testimonials)}
-    </section>''' if local_testimonials else ''}
+    {_testimonials_section}
     
     <!-- Footer -->
     <footer>

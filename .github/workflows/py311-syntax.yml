@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════
+# Guardia de sintaxis: el motor DEBE compilar con el mismo
+# Python que usa la corrida diaria (3.11).
+#
+# Por que existe: la PC de desarrollo corre Python 3.14, donde los
+# f-strings aceptan backslashes y comillas anidadas (PEP 701, desde 3.12).
+# En 3.11 eso es SyntaxError. Resultado: codigo que compila en local y
+# mata el import entero en la nube — el motor estuvo meses sin correr
+# por exactamente eso y en local daba codigo 0.
+#
+# Este job tarda ~15 s y es gratis (repo publico).
+# ═══════════════════════════════════════════════════════
+
+name: Sintaxis Python 3.11
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  compila:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'   # mismo que daily-sync.yml
+
+      - name: Compilar todo el repo con 3.11
+        run: python -m compileall -q .
+
+      - name: Importar el motor completo (la cadena que corre a diario)
+        run: |
+          pip install -r requirements.txt
+          python -c "import engine.multi_orchestrator; print('import OK')"

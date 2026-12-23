@@ -530,17 +530,35 @@ Sitemap: https://{config['domain']}/sitemap_index.xml
                 return {'status': 'skipped', 'message': 'sin github_repo/domain'}
 
             published_dir = Path(__file__).parent.parent / "published" / project_id
-            # Solo las landings por idioma (published/<p>/<lang>/*.html), no las
-            # de subcarpetas antiguas como landing/ (generador legacy, SEO débil).
-            # Solo publica los idiomas ACTIVOS (lanzamiento por fases).
+            # Que se publica de cada idioma ACTIVO (lanzamiento por fases):
+            #   published/<p>/<lang>/*.html      -> la landing principal
+            #   published/<p>/<lang>/lp/*.html   -> las landings PROGRAMATICAS
+            #                                      (giro x ciudad x idioma)
+            # Las programaticas se quedaban fuera: el glob no entra en
+            # subcarpetas, asi que de las 45 de tuialista solo salian los 5
+            # index.html. El filtro estaba para excluir la carpeta legacy
+            # `landing/` (generador viejo, SEO débil) y de paso se comia lo bueno.
+            # Se lleva el idioma junto al archivo porque NO se puede deducir de
+            # f.parent.name: para <lang>/lp/x.html eso daria 'lp'.
+            LEGACY_DIRS = {'landing'}
             languages = active_languages(config)
-            landings = []
+            landings = []          # [(lang, Path)]
             if published_dir.exists():
                 if languages:
-                    for _lg in languages:
-                        landings += sorted((published_dir / _lg).glob('*.html'))
+                    lang_dirs = [published_dir / _lg for _lg in languages]
                 else:
-                    landings = sorted(p for p in published_dir.rglob('*.html'))
+                    lang_dirs = [d for d in sorted(published_dir.iterdir())
+                                 if d.is_dir() and d.name not in LEGACY_DIRS]
+                _vistos = set()
+                for _d in lang_dirs:
+                    if not _d.is_dir():
+                        continue
+                    for _f in sorted(_d.glob('*.html')) + sorted((_d / 'lp').glob('*.html')):
+                        _clave = (_d.name, _f.name)
+                        if _clave in _vistos:      # la landing principal gana
+                            continue
+                        _vistos.add(_clave)
+                        landings.append((_d.name, _f))
             if not landings:
                 return {'status': 'skipped', 'message': 'no hay landings que publicar'}
 
@@ -559,8 +577,7 @@ Sitemap: https://{config['domain']}/sitemap_index.xml
 
                 # 1) Copiar landings: published/<p>/<lang>/<slug>.html -> <root>/lp/<lang>/<slug>.html
                 url_entries = []
-                for f in landings:
-                    lang = f.parent.name
+                for lang, f in landings:
                     dest = lp_dir / lang / f.name
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, dest)

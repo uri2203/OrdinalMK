@@ -339,9 +339,15 @@ projects:
     
     deploy:
       repo: uri2203/lastmile-platform
-      branch: main
+      # La rama de ESE repo es `master`, no `main`: con `main` el deploy moria
+      # siempre con "Remote branch main not found in upstream origin".
+      branch: master
       folder: "/"
-      auto_deploy: true
+      # Apagado A PROPOSITO: lastmile-platform no tiene GitHub Pages y el
+      # dominio lastmile-platform.com no resuelve todavia, asi que publicar
+      # landings ahi solo meteria HTML en el repo de la aplicacion sin que
+      # nadie las vea. Ponlo en true el dia que el sitio exista.
+      auto_deploy: false
 
   # ─────────────────────────────────────────────────────
   # TUIALISTA — Servicio de IA personalizado

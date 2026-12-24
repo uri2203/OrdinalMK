@@ -18,10 +18,14 @@ Login server-side REAL (sesión + contraseña por env). Corre en un servidor
     ORDINALMK_PANEL_PASSWORD=tu-clave  python panel.py     # http://localhost:5001
 """
 
+import hmac
 import json
 import os
+import secrets
 import subprocess
 import sys
+import threading
+import time
 from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
@@ -48,9 +52,57 @@ from engine.ops import alerts as alerts_mod
 from engine.publishers.content_publisher import CONTENT_ROOT
 
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'ordinalmk-panel-dev')
+# Sin llave por defecto: si falta SECRET_KEY se genera una al azar por proceso
+# (las sesiones se cierran al reiniciar, que es lo seguro).
+app.secret_key = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE='Lax',   # el navegador no manda la sesión en POST de otros sitios
+    SESSION_COOKIE_SECURE=bool(os.environ.get('RENDER')
+                               or os.environ.get('ORDINALMK_SECURE_COOKIE')),
+)
 
-PANEL_PASSWORD = os.environ.get('ORDINALMK_PANEL_PASSWORD', 'ordinalmk')
+# Sin contraseña por defecto. Si falta o es corta, el panel NO deja entrar a nadie.
+MIN_PASSWORD_LEN = 12
+PANEL_PASSWORD = os.environ.get('ORDINALMK_PANEL_PASSWORD', '')
+PANEL_LOCKED_REASON = (
+    'Panel bloqueado: falta la variable ORDINALMK_PANEL_PASSWORD.' if not PANEL_PASSWORD else
+    f'Panel bloqueado: ORDINALMK_PANEL_PASSWORD debe tener al menos {MIN_PASSWORD_LEN} caracteres.'
+    if len(PANEL_PASSWORD) < MIN_PASSWORD_LEN else '')
+if PANEL_LOCKED_REASON:
+    print(f"[panel] {PANEL_LOCKED_REASON} Nadie podrá entrar hasta que la pongas.", file=sys.stderr)
+
+# Freno a fuerza bruta: tras demasiados intentos fallidos, el login se cierra un rato.
+MAX_FAILED_LOGINS = 10
+LOCKOUT_SECONDS = 15 * 60
+_failed_logins = []
+_failed_lock = threading.Lock()
+
+
+def _login_blocked() -> bool:
+    now = time.time()
+    with _failed_lock:
+        _failed_logins[:] = [t for t in _failed_logins if now - t < LOCKOUT_SECONDS]
+        return len(_failed_logins) >= MAX_FAILED_LOGINS
+
+
+def _record_failed_login() -> None:
+    with _failed_lock:
+        _failed_logins.append(time.time())
+
+
+def _password_ok(candidate: str) -> bool:
+    if PANEL_LOCKED_REASON or not candidate:
+        return False
+    return hmac.compare_digest(candidate.encode('utf-8'), PANEL_PASSWORD.encode('utf-8'))
+
+
+def _safe_next(target: str) -> str:
+    """Solo rutas internas del panel (evita redirigir a otro sitio tras el login)."""
+    if target and target.startswith('/') and not target.startswith('//') and '\\' not in target:
+        return target
+    return url_for('home')
+
 # White-label: marca y color configurables por variable de entorno
 BRAND_NAME = os.environ.get('ORDINALMK_BRAND_NAME', 'OrdinalMK')
 BRAND_COLOR = os.environ.get('ORDINALMK_BRAND_COLOR', '#6d5efc')
@@ -76,7 +128,7 @@ def _engine_cfg():
 def login_required(f):
     @wraps(f)
     def wrapper(*a, **k):
-        if not session.get('auth'):
+        if PANEL_LOCKED_REASON or not session.get('auth'):
             return redirect(url_for('login', next=request.path))
         return f(*a, **k)
     return wrapper
@@ -362,10 +414,17 @@ def render(body_html, nav='', title='', current_pid='', **ctx):
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        if request.form.get('password', '') == PANEL_PASSWORD:
+        if PANEL_LOCKED_REASON:
+            flash(PANEL_LOCKED_REASON)
+        elif _login_blocked():
+            flash('Demasiados intentos fallidos. Espera 15 minutos.')
+        elif _password_ok(request.form.get('password', '')):
+            session.clear()
             session['auth'] = True
-            return redirect(request.args.get('next') or url_for('home'))
-        flash('Contraseña incorrecta.')
+            return redirect(_safe_next(request.args.get('next', '')))
+        else:
+            _record_failed_login()
+            flash('Contraseña incorrecta.')
     body = """
     <div style="text-align:center;margin-bottom:1.4rem">
       <div style="width:52px;height:52px;border-radius:14px;margin:0 auto .8rem;

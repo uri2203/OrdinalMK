@@ -65,12 +65,40 @@ def sender(project_config: dict) -> dict:
     brand = project_config.get('name', 'Nosotros')
     domain = (project_config.get('domain') or '').replace('https://', '').replace('http://', '').strip('/')
     s.setdefault('from_name', brand)
-    s.setdefault('from_email', f"hola@mail.{domain}" if domain else 'hola@example.com')
+    # El correo de envío vive en Instantly, en un dominio APARTE de la marca.
+    s.setdefault('from_email', '')
     s.setdefault('reply_to', f"hola@{domain}" if domain else '')
     s.setdefault('company', brand)
     s.setdefault('address', project_config.get('audience', {}).get('location', ''))
     s.setdefault('unsubscribe', 'Responde BAJA y no vuelvo a escribirte.')
     return s
+
+
+def send_enabled(project_config: dict) -> bool:
+    """Interruptor de ENVÍO, aparte de `enabled` (descubrir). Apagado por defecto."""
+    return bool(_p(project_config).get('send_enabled', False))
+
+
+def provider(project_config: dict) -> str:
+    return (_p(project_config).get('provider') or '').strip().lower()
+
+
+def countries(project_config: dict) -> list:
+    """Países que este proyecto QUIERE contactar (además deben estar permitidos
+    en compliance.COUNTRY_RULES)."""
+    return [c.upper() for c in (_p(project_config).get('countries') or [])]
+
+
+def sending(project_config: dict) -> dict:
+    return dict(_p(project_config).get('sending', {}) or {})
+
+
+def offer(project_config: dict) -> dict:
+    return dict(_p(project_config).get('offer', {}) or {})
+
+
+def guard_cfg(project_config: dict) -> dict:
+    return dict(_p(project_config).get('guard', {}) or {})
 
 
 def get_icp(project_config: dict) -> dict:
@@ -82,6 +110,14 @@ def get_icp(project_config: dict) -> dict:
         'max_discover_per_run': max_discover_per_run(project_config),
         'max_emails_per_day': max_emails_per_day(project_config),
         'sender': sender(project_config),
+        'send_enabled': send_enabled(project_config),
+        'provider': provider(project_config),
+        'countries': countries(project_config),
+        'sending': sending(project_config),
+        'offer': offer(project_config),
+        'guard': guard_cfg(project_config),
+        'allow_catch_all': bool(_p(project_config).get('allow_catch_all', False)),
+        'sources': list(_p(project_config).get('sources', ['denue']) or []),
     }
 
 
@@ -107,5 +143,5 @@ if __name__ == "__main__":
     assert prospecting_enabled({'name': 'X'}) is False
     # defaults de sender cuando faltan
     s = sender({'name': 'Yayika', 'domain': 'yayika.com'})
-    assert s['from_email'] == 'hola@mail.yayika.com' and s['company'] == 'Yayika'
+    assert s['from_email'] == '' and s['company'] == 'Yayika', 'sin dominio de envío por defecto'
     print('OK: ICP por proyecto + sender con opt-out obligatorio + opt-in apagado por defecto')

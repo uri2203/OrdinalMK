@@ -6,18 +6,25 @@ no repetir negocios, y lleva su estado en el embudo:
 
     nuevo -> aprobado -> contactado -> respondio -> convertido   (y: descartado)
 
-Almacén: reports/prospects/<project>.json (lista). En producción esto puede ser
-una tabla en tu base; aquí es un archivo simple, suficiente y auditable.
+Almacén:
+  - Supabase, tabla `outreach_prospects` (ver sql/outreach.sql) si hay
+    SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY. Es lo que se usa en producción:
+    en Render gratis los archivos se borran en cada reinicio y se perdería
+    a quién ya se le escribió.
+  - reports/prospects/<project>.json para pruebas locales.
 """
 
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from engine.prospecting import supa
+
 REPO_ROOT = Path(__file__).parent.parent.parent
 PROSPECTS_DIR = REPO_ROOT / "reports" / "prospects"
 
 STATUSES = ['nuevo', 'aprobado', 'contactado', 'respondio', 'convertido', 'descartado']
+TABLE = 'outreach_prospects'
 
 
 def _path(project_id: str, base: Path) -> Path:
@@ -34,7 +41,15 @@ def _key(prospect: dict) -> str:
     return web.split('/')[0] if web else (prospect.get('name', '') or '').strip().lower()
 
 
+def _use_supa(base: Path) -> bool:
+    return supa.available() and base == PROSPECTS_DIR
+
+
 def load(project_id: str, base: Path = PROSPECTS_DIR) -> list:
+    if _use_supa(base):
+        rows = supa.select(TABLE, {'select': 'data', 'project': f'eq.{project_id}',
+                                   'order': 'created_at.asc', 'limit': 10000})
+        return [r['data'] for r in rows]
     f = _path(project_id, base)
     if not f.exists():
         return []
@@ -45,6 +60,12 @@ def load(project_id: str, base: Path = PROSPECTS_DIR) -> list:
 
 
 def _save(project_id: str, rows: list, base: Path) -> None:
+    if _use_supa(base):
+        supa.upsert(TABLE, [{'project': project_id, 'key': r['key'], 'status': r.get('status'),
+                             'email': r.get('email', ''), 'country': r.get('country', ''),
+                             'created_at': r.get('added_at'), 'data': r} for r in rows],
+                    on_conflict='project,key')
+        return
     base.mkdir(parents=True, exist_ok=True)
     _path(project_id, base).write_text(
         json.dumps(rows, ensure_ascii=False, indent=2, default=str), encoding='utf-8')

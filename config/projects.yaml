@@ -543,28 +543,54 @@ projects:
       articles_per_day: 2
       brand_voice: "moderno, claro y directo; enfatiza privacidad e IA local"
 
-    # Prospección B2B (opt-in). Busca despachos/PYMES por giro+zona, consigue
-    # correo de negocio y hace outreach legal (opt-out + dominio dedicado).
+    # Prospección B2B blindada (ver PROSPECCION.md). `enabled` = descubrir;
+    # `send_enabled` = meter leads a Instantly. El envío queda APAGADO hasta que
+    # el dueño complete las cuentas y el chequeo previo salga limpio:
+    #   python scripts/prospect.py preflight tuialista
     prospecting:
       enabled: true
+      send_enabled: false
+      provider: instantly            # Resend y Google Workspace prohíben correo frío
+      sources: [denue]               # denue (MX oficial) | places (solo halla la web)
+      countries: [MX]                # contactables en frío hoy: MX, US, CA, FR, BR
       categories:
-        - "despacho contable"
+        - "contable"
+        - "contabilidad"
         - "asesoría fiscal"
-        - "contador público"
-      locations:
+      locations:                     # solo para la fuente places
         - "Ciudad de México"
         - "Guadalajara"
         - "Monterrey"
       language: es
       max_discover_per_run: 20
-      max_emails_per_day: 25
+      max_emails_per_day: 60         # tope duro; el warmup manda por debajo
+      allow_catch_all: false
+      sending:
+        domain: ""                   # DECISIÓN DEL DUEÑO: dominio aparte, p. ej. tuialista-equipo.com
+        domain_ready_since: ""       # AAAA-MM-DD cuando el dominio ya tenga SPF/DKIM/DMARC y warmup
+        mailboxes: 0                 # buzones conectados en Instantly
+        max_per_mailbox: 30
+      guard:
+        max_bounce_rate: 0.03
+        max_unsubscribe_rate: 0.02
+        min_sample: 30
       sender:
-        from_name: "TuIAlista"
-        from_email: "hola@mail.tuialista.com"   # DOMINIO DE ENVÍO DEDICADO
-        reply_to: "hola@tuialista.com"
+        from_name: "Edgar de TuIAlista"
         company: "TuIAlista"
-        address: "México"
-        unsubscribe: "Responde BAJA y no vuelvo a escribirte."
+        address: ""                  # DECISIÓN DEL DUEÑO: calle y número, colonia, CP, ciudad, país
+        privacy_url: "https://tuialista.com/legal/privacidad/"
+        lia_url: ""                  # Brasil: evaluación de interés legítimo publicada
+      # Oferta por idioma. Sin oferta en un idioma, ese país no se contacta.
+      # Sin promesas de privacidad absolutas: hoy algunas funciones usan IA externa.
+      offer:
+        es:
+          hook: "revisar las facturas del mes en minutos"
+          # Verificado contra tuialista PR #31 (agente de Facturas, «Revisa mis
+          # facturas del mes»): filtra por mes, cruza cada PPD con sus
+          # complementos de pago por UUID y marca descuadres y duplicados, en la
+          # PC y sin IA. Mientras el PR #31 no esté publicado en el instalador,
+          # NO encender el envío con este texto.
+          pitch: "TuIAlista es un programa que corre en la computadora del despacho: revisa las facturas XML del mes, cruza cada factura PPD con sus complementos de pago y le marca lo que no cuadra. ¿Le interesa que le mande una prueba?"
 
     # SEO — keywords objetivo por idioma (alimentan inteligencia + recomendaciones)
     seo:

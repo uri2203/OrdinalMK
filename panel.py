@@ -218,11 +218,17 @@ def integrations_status() -> list:
          'env': 'GOOGLE_PLACES_API_KEY',
          'live': 'Encuentra negocios reales por giro y zona.',
          'fallback': 'No descubre; solo prospectos cargados a mano.'},
-        {'name': 'Envío de email / outreach', 'vendor': 'Resend',
+        {'name': 'Correo a suscriptores (secuencias)', 'vendor': 'Resend',
          'on': has('RESEND_API_KEY'),
          'env': 'RESEND_API_KEY',
-         'live': 'Envía correos de verdad (secuencias + outreach).',
+         'live': 'Envía secuencias SOLO a quien se suscribió. Nunca correo frío.',
          'fallback': 'Encola a archivo (dry-run). Nada sale.'},
+        {'name': 'Prospección / outreach B2B', 'vendor': 'Instantly + Supabase + verificador',
+         'on': has('INSTANTLY_API_KEY') and has('SUPABASE_SERVICE_ROLE_KEY')
+               and (has('ZEROBOUNCE_API_KEY') or has('MILLIONVERIFIER_API_KEY')),
+         'env': 'INSTANTLY_API_KEY, SUPABASE_SERVICE_ROLE_KEY, ZEROBOUNCE_API_KEY',
+         'live': 'Mete leads verificados a campañas de Instantly (dominio aparte).',
+         'fallback': 'No envía; el chequeo previo dice qué falta.'},
         {'name': 'Medición de ranking', 'vendor': 'Google Search Console',
          'on': has('GSC_CREDENTIALS', 'GSC_SERVICE_ACCOUNT'),
          'env': 'GSC_CREDENTIALS',
@@ -1008,9 +1014,10 @@ def prospects_action(project, action):
     elif action == 'send':
         r = outreach.send_to_approved(project, cfg)
         if r.get('error'):
-            flash(r['error'])
+            flash(r['error'] + (': ' + '; '.join(r['problems']) if r.get('problems') else ''))
         else:
-            flash(f"Outreach: {r.get('enviados',0)} enviados, {r.get('encolados',0)} en cola (tope {r.get('tope_dia','?')}/día).")
+            flash(f"Outreach: {r.get('enviados_a_instantly', 0)} a Instantly, "
+                  f"{len(r.get('omitidos', []))} omitidos (tope {r.get('tope_dia','?')}/día).")
     return redirect(url_for('prospects', project=project))
 
 

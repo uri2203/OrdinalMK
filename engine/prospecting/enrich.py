@@ -65,8 +65,51 @@ def pick_business_email(emails: list, website: str = '') -> str:
     return pool[0]
 
 
+USER_AGENT = 'OrdinalMK-prospect/1.0 (+contacto en el sitio del remitente)'
+
+
+def _robots_allows(url: str, timeout: int = 10) -> bool:
+    """Respeta robots.txt del negocio: si prohíbe la ruta, no se lee."""
+    try:
+        from urllib import robotparser
+        import requests
+        u = urlparse(url)
+        r = requests.get(f"{u.scheme}://{u.netloc}/robots.txt", timeout=timeout,
+                         headers={'User-Agent': USER_AGENT})
+        if r.status_code >= 400:
+            return True
+        rp = robotparser.RobotFileParser()
+        rp.parse(r.text.splitlines())
+        return rp.can_fetch(USER_AGENT, url)
+    except Exception:
+        return True
+
+
+def provenance_for(html: str, email: str, url: str) -> dict:
+    """Prueba de origen del correo (pura): de qué página salió, cuándo, el texto
+    alrededor y su huella. Sirve para CASL (publicación visible), para decirle al
+    contacto de dónde salió su dato (CNIL/LGPD) y para auditorías."""
+    import hashlib
+    from datetime import datetime, timezone
+    from engine.prospecting.compliance import NO_SOLICIT_RE
+    text = html or ''
+    i = text.lower().find((email or '').lower())
+    around = text[max(0, i - 400): i + len(email) + 400] if i >= 0 else ''
+    snippet = re.sub(r'<[^>]+>', ' ', around)
+    snippet = re.sub(r'\s+', ' ', snippet).strip()[:600]
+    return {
+        'source_type': 'sitio_del_negocio',
+        'source_url': url,
+        'collected_at': datetime.now(timezone.utc).isoformat(),
+        'snippet': snippet,
+        'snippet_sha256': hashlib.sha256(snippet.encode('utf-8')).hexdigest() if snippet else '',
+        'no_solicit_statement': bool(NO_SOLICIT_RE.search(snippet)),
+    }
+
+
 def enrich(prospect: dict, timeout: int = 15) -> dict:
-    """Descarga la web del prospecto y le añade 'email' + 'email_status'."""
+    """Descarga la web del prospecto y le añade 'email', 'email_status' y
+    'provenance' (prueba de dónde salió el correo)."""
     website = prospect.get('website', '')
     result = dict(prospect)
     if not website:
@@ -75,21 +118,27 @@ def enrich(prospect: dict, timeout: int = 15) -> dict:
         return result
     try:
         import requests
-        emails = []
-        for path in ('', '/contacto', '/contact', '/contacto/'):
+        found = []  # (email, html, url)
+        for path in ('', '/contacto', '/contact', '/contacto/', '/contato', '/kontakt'):
             url = website.rstrip('/') + path
+            if not _robots_allows(url):
+                continue
             try:
-                r = requests.get(url, timeout=timeout,
-                                 headers={'User-Agent': 'Mozilla/5.0 OrdinalMK-bot'})
+                r = requests.get(url, timeout=timeout, headers={'User-Agent': USER_AGENT})
                 if r.status_code == 200:
-                    emails += extract_emails(r.text)
+                    for e in extract_emails(r.text):
+                        found.append((e, r.text, url))
             except Exception:
                 continue
-            if emails:
+            if found:
                 break
-        email = pick_business_email(list(dict.fromkeys(emails)), website)
+        emails = list(dict.fromkeys(e for e, _, _ in found))
+        email = pick_business_email(emails, website)
         result['email'] = email
         result['email_status'] = 'ok' if email else 'no_encontrado'
+        if email:
+            html, url = next((h, u) for e, h, u in found if e == email)
+            result['provenance'] = provenance_for(html, email, url)
     except Exception as e:
         result['email'] = ''
         result['email_status'] = f'error: {e}'
@@ -116,4 +165,8 @@ if __name__ == "__main__":
     # sin web -> sin correo
     e = enrich({'name': 'N', 'website': ''})
     assert e['email'] == '' and e['email_status'] == 'sin_web'
-    print('OK: extracción filtra basura + elige buzón de negocio + descarta noreply')
+    pv = provenance_for('<p>Escríbenos: contacto@despacholopez.mx. No aceptamos publicidad.</p>',
+                        'contacto@despacholopez.mx', 'https://despacholopez.mx/contacto')
+    assert pv['source_url'].endswith('/contacto') and pv['snippet_sha256']
+    assert pv['no_solicit_statement'] is True, 'detecta "no aceptamos publicidad"'
+    print('OK: extracción filtra basura + elige buzón de negocio + descarta noreply + prueba de origen')

@@ -32,7 +32,7 @@ projects:
         subtitle: "Tu ciclo, tu dinero y tu voz: un plan para cada semana del mes."
         description: "Yayika es la app para mujeres que trabajan o tienen negocio: planea tu semana según la fase de tu ciclo, ordena tu dinero y prepárate para negociar. Con comunidad. Tus datos de ciclo son tuyos."
         keywords: "productividad y ciclo menstrual, planear según tu ciclo, finanzas personales para mujeres, negociación para mujeres, app para mujeres que trabajan"
-        cta_text: "Empezar desde $99 al mes"
+        cta_text: "Empezar desde $179 al mes"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
         features_title: "Qué hay en Yayika"
         footer_text: "© Yayika · yayika.com"
@@ -53,7 +53,7 @@ projects:
         subtitle: "Your cycle, your money and your voice: a plan for every week of the month."
         description: "Yayika is the app for women who work or run a business: plan your week around your cycle phase, get your money in order and get ready to negotiate. With a community. Your cycle data is yours."
         keywords: "cycle syncing productivity, plan around your cycle, personal finance for women, negotiation for women, app for working women"
-        cta_text: "Start from MX$99/month"
+        cta_text: "Start from MX$179/month"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
         features_title: "What's inside Yayika"
         footer_text: "© Yayika · yayika.com"
@@ -74,7 +74,7 @@ projects:
         subtitle: "Seu ciclo, seu dinheiro e sua voz: um plano para cada semana do mês."
         description: "Yayika é o app para mulheres que trabalham ou têm um negócio: planeje sua semana conforme a fase do seu ciclo, organize seu dinheiro e prepare-se para negociar. Com comunidade. Seus dados de ciclo são seus."
         keywords: "produtividade e ciclo menstrual, planejar conforme o ciclo, finanças pessoais para mulheres, negociação para mulheres, app para mulheres que trabalham"
-        cta_text: "Começar a partir de MX$99/mês"
+        cta_text: "Começar a partir de MX$179/mês"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
         features_title: "O que tem no Yayika"
         footer_text: "© Yayika · yayika.com"
@@ -95,7 +95,7 @@ projects:
         subtitle: "Votre cycle, votre argent et votre voix : un plan pour chaque semaine du mois."
         description: "Yayika est l'appli pour les femmes qui travaillent ou ont une entreprise : planifiez votre semaine selon la phase de votre cycle, mettez de l'ordre dans votre argent et préparez-vous à négocier. Avec une communauté. Vos données de cycle vous appartiennent."
         keywords: "productivité et cycle menstruel, planifier selon son cycle, finances personnelles pour les femmes, négociation pour les femmes, appli pour femmes actives"
-        cta_text: "Commencer dès 99 MXN/mois"
+        cta_text: "Commencer dès 179 MXN/mois"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
         features_title: "Ce que propose Yayika"
         footer_text: "© Yayika · yayika.com"
@@ -116,7 +116,7 @@ projects:
         subtitle: "Dein Zyklus, dein Geld und deine Stimme: ein Plan für jede Woche im Monat."
         description: "Yayika ist die App für Frauen, die arbeiten oder ein Business führen: Plane deine Woche nach deiner Zyklusphase, bring deine Finanzen in Ordnung und bereite dich aufs Verhandeln vor. Mit Community. Deine Zyklusdaten gehören dir."
         keywords: "Zyklus und Produktivität, nach dem Zyklus planen, Finanzen für Frauen, Verhandeln für Frauen, App für berufstätige Frauen"
-        cta_text: "Ab 99 MXN/Monat starten"
+        cta_text: "Ab 179 MXN/Monat starten"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
         features_title: "Was Yayika bietet"
         footer_text: "© Yayika · yayika.com"
@@ -222,18 +222,18 @@ projects:
     # las features por plan coincidan con el sitio.
     products:
       - name: "Plan Semilla"
-        price: 99
+        price: 179
         currency: MXN
         stripe_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
         features: ["3 productos", "Comunidad básica", "Tracker de ciclo"]
       - name: "Plan Guerrera"
-        price: 199
+        price: 349
         currency: MXN
         stripe_link: "https://buy.stripe.com/14A4gzeXk0xY4cg3mtgA80g"
         features: ["Productos ilimitados", "Comunidad premium", "Mentoring mensual", "Sin comisiones"]
         popular: true
       - name: "Plan Diamante"
-        price: 349
+        price: 549
         currency: MXN
         stripe_link: "https://buy.stripe.com/cNi9ATdTgfsSbEI4qxgA80h"
         features: ["Todo de Guerrera", "Mentoring 1:1", "Soporte prioritario", "Todas las herramientas"]
@@ -247,7 +247,7 @@ projects:
       - name: "Precios"
         slug: "/precios"
         headline: "Planes que se adaptan a ti"
-        subtitle: "Desde $99 MXN al mes"
+        subtitle: "Desde $179 MXN al mes"
       - name: "Comunidad"
         slug: "/comunidad"
         headline: "Una comunidad de mujeres que trabajan como tú"

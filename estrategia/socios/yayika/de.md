@@ -3,7 +3,7 @@
 > **ENTWURF: Bedingungen noch offen (commission_pct, recurring, cookie_days, payout, apply_url). So nicht veröffentlichen.**
 
 ## Worum es geht
-Yayika: die App für Frauen, die arbeiten oder ein Business führen: die Woche nach der Zyklusphase planen, Finanzen ordnen und sich aufs Verhandeln vorbereiten. Mitgliedschaften für 99, 199 und 349 MXN im Monat. Die Zyklusdaten gehören jeder Nutzerin selbst.
+Yayika: die App für Frauen, die arbeiten oder ein Business führen: die Woche nach der Zyklusphase planen, Finanzen ordnen und sich aufs Verhandeln vorbereiten. Mitgliedschaften für 179, 349 und 549 MXN im Monat. Die Zyklusdaten gehören jeder Nutzerin selbst.
 
 ## Für wen das Programm ist
 Content-Creatorinnen und Frauennetzwerke, die über Zyklus, Produktivität, Geld oder Verhandeln sprechen. Nur auf Bewerbung.

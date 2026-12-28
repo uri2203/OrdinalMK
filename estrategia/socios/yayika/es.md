@@ -3,7 +3,7 @@
 > **BORRADOR: faltan términos por confirmar (commission_pct, recurring, cookie_days, payout, apply_url). No lo publiques así.**
 
 ## Qué es
-Yayika: la app para mujeres que trabajan o tienen negocio: planea tu semana según la fase de tu ciclo, ordena tu dinero y prepárate para negociar. Membresías de 99, 199 y 349 MXN al mes. Los datos de ciclo son de cada usuaria.
+Yayika: la app para mujeres que trabajan o tienen negocio: planea tu semana según la fase de tu ciclo, ordena tu dinero y prepárate para negociar. Membresías de 179, 349 y 549 MXN al mes. Los datos de ciclo son de cada usuaria.
 
 ## Para quién es este programa
 Creadoras de contenido y redes de mujeres que hablan de ciclo, productividad, dinero o negociación. Solo por solicitud.

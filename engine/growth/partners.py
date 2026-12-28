@@ -373,11 +373,11 @@ PRODUCT_LINE = {
         'hi': 'Last-Mile: हर कंपनी के अपने ब्रांड वाला डिलीवरी प्लेटफ़ॉर्म: रूट प्लानिंग और ग्राहकों के लिए रीयल-टाइम ट्रैकिंग। तय मासिक कीमत (999, 2,499 या 5,999 MXN), हर डिलीवरी पर कोई कमीशन नहीं।',
     },
     'yayika': {
-        'es': 'Yayika: la app para mujeres que trabajan o tienen negocio: planea tu semana según la fase de tu ciclo, ordena tu dinero y prepárate para negociar. Membresías de 99, 199 y 349 MXN al mes. Los datos de ciclo son de cada usuaria.',
-        'en': 'Yayika: the app for women who work or run a business: plan your week around your cycle phase, sort out your money and get ready to negotiate. Memberships at MXN 99, 199 and 349 per month. Cycle data belongs to each user.',
-        'pt': 'Yayika: o app para mulheres que trabalham ou têm um negócio: planeje a semana conforme a fase do ciclo, organize o dinheiro e prepare-se para negociar. Assinaturas de 99, 199 e 349 MXN por mês. Os dados de ciclo são de cada usuária.',
-        'fr': "Yayika : l'appli pour les femmes qui travaillent ou ont une entreprise : planifier sa semaine selon la phase de son cycle, gérer son argent et se préparer à négocier. Abonnements à 99, 199 et 349 MXN par mois. Les données de cycle appartiennent à chaque utilisatrice.",
-        'de': 'Yayika: die App für Frauen, die arbeiten oder ein Business führen: die Woche nach der Zyklusphase planen, Finanzen ordnen und sich aufs Verhandeln vorbereiten. Mitgliedschaften für 99, 199 und 349 MXN im Monat. Die Zyklusdaten gehören jeder Nutzerin selbst.',
+        'es': 'Yayika: la app para mujeres que trabajan o tienen negocio: planea tu semana según la fase de tu ciclo, ordena tu dinero y prepárate para negociar. Membresías de 179, 349 y 549 MXN al mes. Los datos de ciclo son de cada usuaria.',
+        'en': 'Yayika: the app for women who work or run a business: plan your week around your cycle phase, sort out your money and get ready to negotiate. Memberships at MXN 179, 349 and 549 per month. Cycle data belongs to each user.',
+        'pt': 'Yayika: o app para mulheres que trabalham ou têm um negócio: planeje a semana conforme a fase do ciclo, organize o dinheiro e prepare-se para negociar. Assinaturas de 179, 349 e 549 MXN por mês. Os dados de ciclo são de cada usuária.',
+        'fr': "Yayika : l'appli pour les femmes qui travaillent ou ont une entreprise : planifier sa semaine selon la phase de son cycle, gérer son argent et se préparer à négocier. Abonnements à 179, 349 et 549 MXN par mois. Les données de cycle appartiennent à chaque utilisatrice.",
+        'de': 'Yayika: die App für Frauen, die arbeiten oder ein Business führen: die Woche nach der Zyklusphase planen, Finanzen ordnen und sich aufs Verhandeln vorbereiten. Mitgliedschaften für 179, 349 und 549 MXN im Monat. Die Zyklusdaten gehören jeder Nutzerin selbst.',
     },
 }
 WHO_LINE = {

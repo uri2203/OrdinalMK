@@ -3,7 +3,7 @@
 > **DRAFT: terms still to be confirmed (commission_pct, recurring, cookie_days, payout, apply_url). Do not publish as is.**
 
 ## What it is
-Yayika: the app for women who work or run a business: plan your week around your cycle phase, sort out your money and get ready to negotiate. Memberships at MXN 99, 199 and 349 per month. Cycle data belongs to each user.
+Yayika: the app for women who work or run a business: plan your week around your cycle phase, sort out your money and get ready to negotiate. Memberships at MXN 179, 349 and 549 per month. Cycle data belongs to each user.
 
 ## Who this program is for
 Content creators and women's networks who talk about cycles, productivity, money or negotiation. By application only.

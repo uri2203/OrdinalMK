@@ -85,7 +85,7 @@ PRODUCT_HUNT = {
         'tagline': 'Plan your work week around your cycle, money and voice',
         'description': ("Yayika is the app for women who work or run a business: plan your week around your "
                         "cycle phase, get your money in order and get ready to negotiate, with a community. "
-                        "Your cycle data is yours. In 5 languages, from MX$99/month."),
+                        "Your cycle data is yours. In 5 languages, from MX$179/month."),
         'topics': ['Productivity', 'Health & Fitness', 'Personal Finance', 'Wellness'],
         'first_comment': (
             "Hi Product Hunt! I'm Edgar, the founder of Yayika.\n\n"
@@ -94,7 +94,7 @@ PRODUCT_HUNT = {
             "in separate apps: getting your money in order and preparing to negotiate (a raise, your rates, a deal).\n\n"
             "- Your cycle data is yours.\n"
             "- In Spanish, English, Portuguese, French and German.\n"
-            "- Memberships from MX$99/month. There's a free phase calculator on the site.\n\n"
+            "- Memberships from MX$179/month. There's a free phase calculator on the site.\n\n"
             "I'd really value honest feedback on what helps and what doesn't."),
         'gallery': ['Plan your week around your cycle phase',
                     'Know when to create, when to sell and when to slow down',
@@ -151,14 +151,14 @@ DIRECTORY = {
                         "(when to create, when to sell, when to slow down), get your personal and business money in order, "
                         "and prepare to ask for a raise or charge what you're worth, with a community of women who work "
                         "like you. Your cycle data is yours. In Spanish, English, Portuguese, French and German. "
-                        "Memberships at MXN 99, 199 and 349 per month.")},
+                        "Memberships at MXN 179, 349 and 549 per month.")},
         'es': {'short': 'Planea tu semana según tu ciclo, ordena tu dinero y negocia',
                'long': ("Yayika es la app para mujeres que trabajan o tienen negocio. Planea tu semana según la fase de tu "
                         "ciclo (cuándo crear, cuándo vender, cuándo bajar el ritmo), ordena tu dinero personal y el de tu "
                         "negocio, y prepárate para pedir un aumento o cobrar lo justo, con una comunidad de mujeres que "
                         "trabajan como tú. Tus datos de ciclo son tuyos. En español, inglés, portugués, francés y alemán. "
-                        "Membresías de 99, 199 y 349 MXN al mes.")},
-        'pricing': 'Memberships: MXN 99, 199 and 349 per month.',
+                        "Membresías de 179, 349 y 549 MXN al mes.")},
+        'pricing': 'Memberships: MXN 179, 349 and 549 per month.',
     },
 }
 

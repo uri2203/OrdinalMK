@@ -463,19 +463,19 @@ YAYIKA = {
     },
     'winback': {
         'es': ("¿Volvemos a planear tu mes juntas?",
-               "Hace un mes cancelaste tu membresía de {brand}. Si quieres retomar, los planes siguen desde $99 MXN al mes: {link_plans}\n"
+               "Hace un mes cancelaste tu membresía de {brand}. Si quieres retomar, los planes siguen desde $179 MXN al mes: {link_plans}\n"
                "Y si cancelaste por algo que no te funcionó, responde este correo y cuéntanos."),
         'en': ("Plan your month with us again?",
-               "You canceled your {brand} membership a month ago. If you'd like to come back, plans still start at MX$99 a month: {link_plans}\n"
+               "You canceled your {brand} membership a month ago. If you'd like to come back, plans still start at MX$179 a month: {link_plans}\n"
                "And if you canceled because something didn't work for you, reply and tell us."),
         'pt': ("Vamos voltar a planejar seu mês juntas?",
-               "Faz um mês que você cancelou sua assinatura do {brand}. Se quiser voltar, os planos continuam a partir de MX$99 por mês: {link_plans}\n"
+               "Faz um mês que você cancelou sua assinatura do {brand}. Se quiser voltar, os planos continuam a partir de MX$179 por mês: {link_plans}\n"
                "E se cancelou porque algo não funcionou, responda e conte para a gente."),
         'fr': ("On planifie à nouveau votre mois ensemble ?",
-               "Vous avez annulé votre abonnement {brand} il y a un mois. Si vous voulez revenir, les formules commencent toujours à 99 MXN par mois : {link_plans}\n"
+               "Vous avez annulé votre abonnement {brand} il y a un mois. Si vous voulez revenir, les formules commencent toujours à 179 MXN par mois : {link_plans}\n"
                "Et si vous avez annulé parce que quelque chose ne vous convenait pas, répondez-nous pour nous le dire."),
         'de': ("Planen wir deinen Monat wieder gemeinsam?",
-               "Du hast deine {brand}-Mitgliedschaft vor einem Monat gekündigt. Wenn du zurückkommen möchtest: Die Pläne starten weiterhin ab 99 MXN im Monat: {link_plans}\n"
+               "Du hast deine {brand}-Mitgliedschaft vor einem Monat gekündigt. Wenn du zurückkommen möchtest: Die Pläne starten weiterhin ab 179 MXN im Monat: {link_plans}\n"
                "Und wenn du gekündigt hast, weil etwas nicht gepasst hat, antworte und erzähl es uns."),
     },
 }

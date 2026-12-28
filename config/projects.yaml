@@ -13,7 +13,9 @@
 projects:
 
   # ─────────────────────────────────────────────────────
-  # YAYIKA — Plataforma para mujeres emprendedoras
+  # YAYIKA — Tu ciclo, tu dinero y tu trabajo en un solo lugar
+  # App para mujeres que trabajan o tienen negocio: productividad según la fase
+  # del ciclo + finanzas personales + negociación, con comunidad. B2C.
   # ─────────────────────────────────────────────────────
   yayika:
     name: Yayika
@@ -26,140 +28,178 @@ projects:
       accent: "#8b5cf6"
     landing:
       es:
-        title: "Yayika — La plataforma para mujeres emprendedoras"
-        subtitle: "Organiza tu vida y tu negocio, conecta con una comunidad y accede a productos digitales pensados para ti."
-        description: "Yayika es la plataforma para mujeres emprendedoras: planificador digital, seguimiento de tu ciclo, comunidad y mentoría. Empieza hoy y transforma tu vida."
-        keywords: "mujeres emprendedoras, planificador digital, comunidad de mujeres, productividad, ciclo menstrual"
-        cta_text: "Empezar ahora"
+        title: "Yayika — Trabaja con tu ciclo, no contra él"
+        subtitle: "Tu ciclo, tu dinero y tu voz: un plan para cada semana del mes."
+        description: "Yayika es la app para mujeres que trabajan o tienen negocio: planea tu semana según la fase de tu ciclo, ordena tu dinero y prepárate para negociar. Con comunidad. Tus datos de ciclo son tuyos."
+        keywords: "productividad y ciclo menstrual, planear según tu ciclo, finanzas personales para mujeres, negociación para mujeres, app para mujeres que trabajan"
+        cta_text: "Empezar desde $99 al mes"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
-        features_title: "Por qué Yayika"
+        features_title: "Qué hay en Yayika"
         footer_text: "© Yayika · yayika.com"
+        privacy: "Tus datos de ciclo son tuyos."
         features:
-          - title: "Planificador digital"
-            description: "Organiza tu vida y tu negocio en un solo lugar."
-          - title: "Comunidad de mujeres"
-            description: "Conecta, aprende y encuentra apoyo y clientes."
-          - title: "Productos y mentoría"
-            description: "Herramientas y guía de mujeres que ya lo lograron."
+          - title: "Ciclo Productiva"
+            description: "Planea tu semana según la fase de tu ciclo: cuándo crear, cuándo vender, cuándo bajar el ritmo."
+          - title: "Dinero Sin Pena"
+            description: "Ordena tus finanzas personales y las de tu negocio, sin culpa y sin tecnicismos."
+          - title: "La Mujer Que Negocia"
+            description: "Prepárate para pedir un aumento, cobrar lo justo y cerrar tratos con seguridad."
+          - title: "App y comunidad"
+            description: "Todo en tu celular y una comunidad de mujeres que trabajan como tú."
+          - title: "Tus datos de ciclo son tuyos"
+            description: "Tu información de ciclo es privada y te pertenece."
       en:
-        title: "Yayika — The platform for women entrepreneurs"
-        subtitle: "Organize your life and business, connect with a community, and access digital products made for you."
-        description: "Yayika is the platform for women entrepreneurs: digital planner, cycle tracking, community and mentoring. Start today and transform your life."
-        keywords: "women entrepreneurs, digital planner, women community, productivity, menstrual cycle"
-        cta_text: "Start now"
+        title: "Yayika — Work with your cycle, not against it"
+        subtitle: "Your cycle, your money and your voice: a plan for every week of the month."
+        description: "Yayika is the app for women who work or run a business: plan your week around your cycle phase, get your money in order and get ready to negotiate. With a community. Your cycle data is yours."
+        keywords: "cycle syncing productivity, plan around your cycle, personal finance for women, negotiation for women, app for working women"
+        cta_text: "Start from MX$99/month"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
-        features_title: "Why Yayika"
+        features_title: "What's inside Yayika"
         footer_text: "© Yayika · yayika.com"
+        privacy: "Your cycle data is yours."
         features:
-          - title: "Digital planner"
-            description: "Organize your life and business in one place."
-          - title: "Women's community"
-            description: "Connect, learn, and find support and clients."
-          - title: "Products & mentoring"
-            description: "Tools and guidance from women who made it."
+          - title: "Ciclo Productiva"
+            description: "Plan your week around your cycle phase: when to create, when to sell, when to slow down."
+          - title: "Dinero Sin Pena"
+            description: "Get your personal and business finances in order, guilt-free and jargon-free."
+          - title: "La Mujer Que Negocia"
+            description: "Get ready to ask for a raise, charge what you're worth and close deals with confidence."
+          - title: "App & community"
+            description: "Everything on your phone, plus a community of women who work like you."
+          - title: "Your cycle data is yours"
+            description: "Your cycle information is private and belongs to you."
       pt:
-        title: "Yayika — A plataforma para mulheres empreendedoras"
-        subtitle: "Organize sua vida e seu negócio, conecte-se a uma comunidade e acesse produtos digitais feitos para você."
-        description: "Yayika é a plataforma para mulheres empreendedoras: planejador digital, acompanhamento do ciclo, comunidade e mentoria. Comece hoje e transforme sua vida."
-        keywords: "mulheres empreendedoras, planejador digital, comunidade de mulheres, produtividade, ciclo menstrual"
-        cta_text: "Começar agora"
+        title: "Yayika — Trabalhe com o seu ciclo, não contra ele"
+        subtitle: "Seu ciclo, seu dinheiro e sua voz: um plano para cada semana do mês."
+        description: "Yayika é o app para mulheres que trabalham ou têm um negócio: planeje sua semana conforme a fase do seu ciclo, organize seu dinheiro e prepare-se para negociar. Com comunidade. Seus dados de ciclo são seus."
+        keywords: "produtividade e ciclo menstrual, planejar conforme o ciclo, finanças pessoais para mulheres, negociação para mulheres, app para mulheres que trabalham"
+        cta_text: "Começar a partir de MX$99/mês"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
-        features_title: "Por que Yayika"
+        features_title: "O que tem no Yayika"
         footer_text: "© Yayika · yayika.com"
+        privacy: "Seus dados de ciclo são seus."
         features:
-          - title: "Planejador digital"
-            description: "Organize sua vida e seu negócio em um só lugar."
-          - title: "Comunidade de mulheres"
-            description: "Conecte-se, aprenda e encontre apoio e clientes."
-          - title: "Produtos e mentoria"
-            description: "Ferramentas e orientação de mulheres que já conseguiram."
+          - title: "Ciclo Productiva"
+            description: "Planeje sua semana conforme a fase do seu ciclo: quando criar, quando vender, quando desacelerar."
+          - title: "Dinero Sin Pena"
+            description: "Organize suas finanças pessoais e as do seu negócio, sem culpa e sem jargão."
+          - title: "La Mujer Que Negocia"
+            description: "Prepare-se para pedir aumento, cobrar o justo e fechar negócios com segurança."
+          - title: "App e comunidade"
+            description: "Tudo no seu celular e uma comunidade de mulheres que trabalham como você."
+          - title: "Seus dados de ciclo são seus"
+            description: "Suas informações de ciclo são privadas e pertencem a você."
       fr:
-        title: "Yayika — La plateforme pour les femmes entrepreneures"
-        subtitle: "Organisez votre vie et votre entreprise, rejoignez une communauté et accédez à des produits numériques conçus pour vous."
-        description: "Yayika est la plateforme pour les femmes entrepreneures : agenda numérique, suivi du cycle, communauté et mentorat. Commencez aujourd'hui et transformez votre vie."
-        keywords: "femmes entrepreneures, agenda numérique, communauté de femmes, productivité, cycle menstruel"
-        cta_text: "Commencer"
+        title: "Yayika — Travaillez avec votre cycle, pas contre lui"
+        subtitle: "Votre cycle, votre argent et votre voix : un plan pour chaque semaine du mois."
+        description: "Yayika est l'appli pour les femmes qui travaillent ou ont une entreprise : planifiez votre semaine selon la phase de votre cycle, mettez de l'ordre dans votre argent et préparez-vous à négocier. Avec une communauté. Vos données de cycle vous appartiennent."
+        keywords: "productivité et cycle menstruel, planifier selon son cycle, finances personnelles pour les femmes, négociation pour les femmes, appli pour femmes actives"
+        cta_text: "Commencer dès 99 MXN/mois"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
-        features_title: "Pourquoi Yayika"
+        features_title: "Ce que propose Yayika"
         footer_text: "© Yayika · yayika.com"
+        privacy: "Vos données de cycle vous appartiennent."
         features:
-          - title: "Agenda numérique"
-            description: "Organisez votre vie et votre entreprise au même endroit."
-          - title: "Communauté de femmes"
-            description: "Échangez, apprenez et trouvez du soutien et des clientes."
-          - title: "Produits et mentorat"
-            description: "Des outils et l'accompagnement de femmes qui ont réussi."
+          - title: "Ciclo Productiva"
+            description: "Planifiez votre semaine selon la phase de votre cycle : quand créer, quand vendre, quand ralentir."
+          - title: "Dinero Sin Pena"
+            description: "Organisez vos finances personnelles et celles de votre entreprise, sans culpabilité ni jargon."
+          - title: "La Mujer Que Negocia"
+            description: "Préparez-vous à demander une augmentation, à facturer au juste prix et à conclure avec assurance."
+          - title: "Appli et communauté"
+            description: "Tout sur votre téléphone, et une communauté de femmes qui travaillent comme vous."
+          - title: "Vos données de cycle vous appartiennent"
+            description: "Vos informations de cycle sont privées et vous appartiennent."
       de:
-        title: "Yayika — Die Plattform für Unternehmerinnen"
-        subtitle: "Organisiere dein Leben und dein Business, vernetze dich mit einer Community und nutze digitale Produkte für dich."
-        description: "Yayika ist die Plattform für Unternehmerinnen: digitaler Planer, Zyklus-Tracking, Community und Mentoring. Starte heute und verändere dein Leben."
-        keywords: "Unternehmerinnen, digitaler Planer, Frauen-Community, Produktivität, Menstruationszyklus"
-        cta_text: "Jetzt starten"
+        title: "Yayika — Arbeite mit deinem Zyklus, nicht gegen ihn"
+        subtitle: "Dein Zyklus, dein Geld und deine Stimme: ein Plan für jede Woche im Monat."
+        description: "Yayika ist die App für Frauen, die arbeiten oder ein Business führen: Plane deine Woche nach deiner Zyklusphase, bring deine Finanzen in Ordnung und bereite dich aufs Verhandeln vor. Mit Community. Deine Zyklusdaten gehören dir."
+        keywords: "Zyklus und Produktivität, nach dem Zyklus planen, Finanzen für Frauen, Verhandeln für Frauen, App für berufstätige Frauen"
+        cta_text: "Ab 99 MXN/Monat starten"
         cta_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
-        features_title: "Warum Yayika"
+        features_title: "Was Yayika bietet"
         footer_text: "© Yayika · yayika.com"
+        privacy: "Deine Zyklusdaten gehören dir."
         features:
-          - title: "Digitaler Planer"
-            description: "Organisiere Leben und Business an einem Ort."
-          - title: "Frauen-Community"
-            description: "Vernetze dich, lerne und finde Unterstützung und Kundinnen."
-          - title: "Produkte & Mentoring"
-            description: "Tools und Begleitung von Frauen, die es geschafft haben."
-    concept: "Plataforma para mujeres emprendedoras"
-    tagline: "Transforma tu vida con Yayika"
+          - title: "Ciclo Productiva"
+            description: "Plane deine Woche nach deiner Zyklusphase: wann kreativ sein, wann verkaufen, wann kürzertreten."
+          - title: "Dinero Sin Pena"
+            description: "Bring deine privaten und geschäftlichen Finanzen in Ordnung, ohne schlechtes Gewissen und ohne Fachchinesisch."
+          - title: "La Mujer Que Negocia"
+            description: "Bereite dich darauf vor, eine Gehaltserhöhung zu fordern, faire Preise zu verlangen und sicher abzuschließen."
+          - title: "App & Community"
+            description: "Alles auf deinem Handy und eine Community von Frauen, die arbeiten wie du."
+          - title: "Deine Zyklusdaten gehören dir"
+            description: "Deine Zyklusinformationen sind privat und gehören dir."
+    concept: "Tu ciclo, tu dinero y tu trabajo en un solo lugar"
+    tagline: "Trabaja con tu ciclo, no contra él."
     audience:
-      demographic: "Mujeres 25-45 años"
-      location: "Latinoamerica, España, Brasil"
-      interests: ["emprendimiento", "salud", "productividad", "comunidad"]
+      demographic: "Mujeres de 25 a 45 años que trabajan o tienen negocio"
+      location: "México, EE. UU., Canadá, Suiza, Australia (web 1 feb 2027); UE, Reino Unido, Colombia, Chile, Perú (1 mar 2027)"
+      interests: ["productividad", "ciclo menstrual", "finanzas personales", "negociación", "emprendimiento", "comunidad"]
       pain_points:
-        - "No tienen claridad sobre su ciclo menstrual"
-        - "Les cuesta organizar su vida y negocios"
-        - "Sienten que están solas en su camino emprendedor"
-        - "No encuentran productos digitales hechos para ellas"
-    
+        - "Planean su semana como si todos los días tuvieran la misma energía"
+        - "Les cuesta ordenar su dinero personal y el de su negocio"
+        - "Les cuesta pedir aumento o cobrar lo justo"
+        - "Sienten que están solas en su camino profesional"
+    # Mercados y fechas de lanzamiento web (informativo; el motor no lo lee).
+    markets:
+      - countries: [MX, US, CA, CH, AU]
+        web_launch: "2027-02-01"
+      - countries: [EU, GB, CO, CL, PE]
+        web_launch: "2027-03-01"
+
     languages: [es, en, pt, fr, de]
     primary_language: es
     timezone: America/Mexico_City
-    
-    # Content Strategy
+
+    # Content Strategy — tres ejes: ciclo + productividad, dinero, negociación.
+    # Sin estadísticas inventadas.
     content:
       topics:
         es:
-          - "Como trackear tu ciclo menstrual para mejorar tu productividad"
-          - "5 estrategias para mujeres emprendedoras en 2026"
-          - "Guia completa: planificador digital para mujeres"
-          - "Beneficios de una comunidad de mujeres emprendedoras"
-          - "Como organizar tu vida con un planner digital"
-          - "Menstruacion y trabajo: tips para productividad"
-          - "Productos digitales que toda mujer necesita"
-          - "Como empezar tu negocio siendo mujer en Latinoamerica"
-          - "Salud menstrual: lo que nadie te cuenta"
-          - "Networking para mujeres: como crear tu circulo de apoyo"
-          - "Balance vida-mujer-emprendedora: guia practica"
-          - "Como precios tu productos digitales como mujer"
+          - "Cómo planear tu semana de trabajo según la fase de tu ciclo"
+          - "Ciclo menstrual y productividad: guía práctica para mujeres que trabajan"
+          - "Fase folicular, ovulatoria, lútea y menstrual: qué tareas acomodar en cada una"
+          - "Cómo organizar tu negocio siguiendo tu ciclo"
+          - "Finanzas personales para mujeres: por dónde empezar sin culpa"
+          - "Cómo separar el dinero personal y el de tu negocio"
+          - "Cómo poner precio a tus servicios si eres mujer emprendedora"
+          - "Cómo pedir un aumento: guía para prepararte"
+          - "Negociación para mujeres: frases para cobrar lo justo"
+          - "Cómo decir que no en el trabajo sin culpa"
+          - "Apps de ciclo menstrual y privacidad: qué preguntar antes de usar una"
+          - "Por qué ayuda tener una comunidad de mujeres que trabajan"
         en:
-          - "How to track your menstrual cycle for better productivity"
-          - "5 strategies for women entrepreneurs in 2026"
-          - "Complete guide: digital planner for women"
-          - "Benefits of a women entrepreneur community"
-          - "How to organize your life with a digital planner"
-          - "Menstruation and work: productivity tips"
-          - "Digital products every woman needs"
+          - "How to plan your work week around your cycle phase"
+          - "Menstrual cycle and productivity: a practical guide for working women"
+          - "Personal finance for women: where to start, guilt-free"
+          - "How to separate personal and business money"
+          - "How to ask for a raise: a preparation guide"
+          - "Negotiation for women: phrases to charge what you're worth"
+          - "Cycle tracking apps and privacy: what to ask before using one"
         pt:
-          - "Como rastrear seu ciclo menstrual para melhor produtividade"
-          - "5 estrategias para mulheres empreendedoras em 2026"
-          - "Guia completo: planejador digital para mulheres"
+          - "Como planejar sua semana de trabalho conforme a fase do seu ciclo"
+          - "Ciclo menstrual e produtividade: guia prático para mulheres que trabalham"
+          - "Finanças pessoais para mulheres: por onde começar sem culpa"
+          - "Como pedir aumento: guia para se preparar"
+          - "Negociação para mulheres: frases para cobrar o justo"
         fr:
-          - "Comment suivre votre cycle menstruel pour une meilleure productivité"
-          - "5 stratégies pour les femmes entrepreneures en 2026"
+          - "Comment planifier votre semaine de travail selon la phase de votre cycle"
+          - "Finances personnelles pour les femmes : par où commencer sans culpabiliser"
+          - "Comment demander une augmentation : guide de préparation"
+          - "Négociation pour les femmes : des phrases pour facturer au juste prix"
         de:
-          - "Wie du deinen Menstruationszyklus für mehr Produktivität trackst"
-          - "5 Strategien für Unternehmerinnen 2026"
-      
-      tone: "Cálido, empático, inspirador"
-      style: "Práctico con tips accionables"
-      cta: "Descubre Yayika"
-    
+          - "Wie du deine Arbeitswoche nach deiner Zyklusphase planst"
+          - "Finanzen für Frauen: wo du ohne schlechtes Gewissen anfängst"
+          - "Gehaltserhöhung fordern: so bereitest du dich vor"
+          - "Verhandeln für Frauen: Sätze, mit denen du faire Preise verlangst"
+
+      tone: "Cálido, empático y directo; sin culpa"
+      style: "Práctico con tips accionables; sin cifras ni promesas inventadas"
+      cta: "Prueba Yayika"
+
     # Email Sequences
     email:
       from: "Yayika <marketing@yayika.com>"
@@ -176,48 +216,63 @@ projects:
           delay_hours: 168
           trigger: "7 días después de nurture"
           languages: [es, en, pt, fr, de]
-    
-    # Products & Pricing
+
+    # Products & Pricing — membresías reales (MXN/mes).
+    # OJO (Edgar): confirma que cada stripe_link cobre ya 99 / 199 / 349 y que
+    # las features por plan coincidan con el sitio.
     products:
       - name: "Plan Semilla"
-        price: 179
+        price: 99
         currency: MXN
         stripe_link: "https://buy.stripe.com/00wcN502q0xY2481elgA80f"
         features: ["3 productos", "Comunidad básica", "Tracker de ciclo"]
       - name: "Plan Guerrera"
-        price: 349
+        price: 199
         currency: MXN
         stripe_link: "https://buy.stripe.com/14A4gzeXk0xY4cg3mtgA80g"
         features: ["Productos ilimitados", "Comunidad premium", "Mentoring mensual", "Sin comisiones"]
         popular: true
       - name: "Plan Diamante"
-        price: 549
+        price: 349
         currency: MXN
         stripe_link: "https://buy.stripe.com/cNi9ATdTgfsSbEI4qxgA80h"
         features: ["Todo de Guerrera", "Mentoring 1:1", "Soporte prioritario", "Todas las herramientas"]
-    
+
     # Landing Pages
     landing_pages:
       - name: "Principal"
         slug: "/"
-        headline: "Transforma tu vida con Yayika"
-        subtitle: "La plataforma #1 para mujeres emprendedoras"
+        headline: "Trabaja con tu ciclo, no contra él"
+        subtitle: "Tu ciclo, tu dinero y tu voz: un plan para cada semana del mes"
       - name: "Precios"
         slug: "/precios"
         headline: "Planes que se adaptan a ti"
-        subtitle: "Desde $179/mes"
+        subtitle: "Desde $99 MXN al mes"
       - name: "Comunidad"
         slug: "/comunidad"
-        headline: "Únete a miles de mujeres"
-        subtitle: "Comunidad de apoyo y networking"
-    
+        headline: "Una comunidad de mujeres que trabajan como tú"
+        subtitle: "Apoyo, contactos y aprendizaje entre mujeres"
+
     # SEO
     seo:
       target_keywords:
-        es: ["tracker ciclo menstrual", "planificador mujeres", "productos digitales mujeres", "comunidad mujeres emprendedoras"]
-        en: ["menstrual cycle tracker", "women planner", "digital products women"]
-        pt: ["rastreador ciclo menstrual", "planejador mulheres"]
-    
+        es: ["productividad ciclo menstrual", "planear según tu ciclo", "finanzas personales para mujeres", "cómo pedir un aumento", "negociación para mujeres", "app para mujeres emprendedoras"]
+        en: ["cycle syncing productivity", "plan work around menstrual cycle", "personal finance for women", "negotiation tips for women"]
+        pt: ["produtividade ciclo menstrual", "finanças pessoais para mulheres", "como pedir aumento"]
+        fr: ["productivité cycle menstruel", "finances personnelles femmes", "négocier une augmentation"]
+        de: ["Zyklus Produktivität", "Finanzen für Frauen", "Gehaltsverhandlung Frauen"]
+
+    # Prospección: APAGADA a propósito. Yayika es B2C (vende a personas): no se
+    # escribe en frío a particulares en ningún país. `b2c: true` es un candado
+    # que el motor respeta (engine/prospecting/icp.py): aunque alguien ponga
+    # enabled/send_enabled en true, no descubre ni envía nada.
+    prospecting:
+      enabled: false
+      send_enabled: false
+      b2c: true
+      partnerships_only: true
+      partnerships_note: "Solo alianzas (marcas, comunidades, creadoras, empresas con programas para mujeres), contactadas a mano por Edgar; nunca correo frío masivo."
+
     # GitHub Pages
     deploy:
       repo: uri2203/yayika
@@ -226,89 +281,122 @@ projects:
       auto_deploy: true
 
   # ─────────────────────────────────────────────────────
-  # LASTMILE — Plataforma de delivery/logística
+  # LAST-MILE — Tu propia plataforma de reparto, con tu marca (B2B)
   # ─────────────────────────────────────────────────────
   lastmile:
-    name: LastMile Platform
-    domain: lastmile-platform.com
+    name: Last-Mile
+    # Sitio vivo HOY: lastmile-platform.onrender.com (lastmile-platform.com NO es
+    # el sitio). Edgar pondrá aquí el dominio definitivo cuando lo tenga; al
+    # cambiarlo, cambia también los cta_link, og_image y email.from.
+    domain: lastmile-platform.onrender.com
     github_repo: uri2203/lastmile-platform
-    og_image: "https://lastmile-platform.com/og-image.png"
+    og_image: "https://lastmile-platform.onrender.com/og-image.png"
     theme:
       primary: "#0ea5e9"
       primary_dark: "#0284c7"
       accent: "#22d3ee"
     landing:
       es:
-        title: "LastMile — Delivery y logística de última milla"
-        subtitle: "Optimiza rutas, reduce costos y entrega más rápido. La plataforma de última milla para tu operación."
-        description: "LastMile optimiza tu delivery de última milla: rutas inteligentes, seguimiento en tiempo real y menos costos. Para empresas de delivery, restaurantes y retailers."
-        keywords: "delivery, última milla, logística, optimización de rutas, seguimiento en tiempo real"
-        cta_text: "Empezar gratis"
-        cta_link: "https://lastmile-platform.com/"
-        features_title: "Por qué LastMile"
-        footer_text: "© LastMile · lastmile-platform.com"
+        title: "Last-Mile — Tu propia plataforma de reparto, con tu marca"
+        subtitle: "A precio fijo y sin comisión por envío. Rutas, rastreo en tiempo real, CFDI 4.0 con Carta Porte y cobros por OXXO y SPEI."
+        description: "Last-Mile es la plataforma de reparto con la marca de tu empresa: rutas, rastreo en tiempo real, facturación CFDI 4.0 con Carta Porte y cobros por OXXO y SPEI. Precio fijo al mes, sin comisión por envío."
+        keywords: "plataforma de reparto con marca propia, software de última milla, software para mensajería, software para paquetería, carta porte, cfdi 4.0"
+        cta_text: "Unirme al programa piloto"
+        cta_link: "https://lastmile-platform.onrender.com/"   # Edgar pondrá el dominio final
+        features_title: "Por qué Last-Mile"
+        footer_text: "© Last-Mile · lastmile-platform.onrender.com"
         features:
-          - title: "Rutas inteligentes"
-            description: "Optimiza rutas automáticamente y reduce kilómetros."
-          - title: "Seguimiento en tiempo real"
-            description: "Rastrea cada entrega y avisa a tus clientes."
-          - title: "Menos costos"
-            description: "Más entregas por hora, menos combustible y tiempos muertos."
+          - title: "Con tu marca"
+            description: "Tus clientes ven el nombre de tu empresa, no el de un intermediario."
+          - title: "Precio fijo, sin comisión por envío"
+            description: "Pagas una mensualidad fija; cada envío extra no te cuesta comisión."
+          - title: "Rutas y rastreo en tiempo real"
+            description: "Organiza las rutas de tus repartidores y avisa a tus clientes dónde va su entrega."
+          - title: "Hecho para México"
+            description: "Facturación CFDI 4.0 con Carta Porte y cobros por OXXO y SPEI."
       en:
-        title: "LastMile — Last-mile delivery & logistics platform"
-        subtitle: "Optimize routes, cut costs, and deliver faster. The last-mile platform for your operation."
-        description: "LastMile optimizes your last-mile delivery: smart routing, real-time tracking and lower costs. For delivery companies, restaurants and retailers."
-        keywords: "delivery, last mile, logistics, route optimization, real-time tracking"
-        cta_text: "Start free"
-        cta_link: "https://lastmile-platform.com/"
-        features_title: "Why LastMile"
-        footer_text: "© LastMile · lastmile-platform.com"
+        title: "Last-Mile — Your own delivery platform, under your brand"
+        subtitle: "Flat monthly price, no per-delivery commission. Routing, real-time tracking and Mexico-ready invoicing and payments."
+        description: "Last-Mile is the delivery platform under your company's brand: routing, real-time tracking, CFDI 4.0 invoicing with Carta Porte, and OXXO and SPEI payments. Flat monthly price, no per-delivery commission."
+        keywords: "white label delivery platform, last mile delivery software, courier software, parcel delivery software"
+        cta_text: "Join the pilot program"
+        cta_link: "https://lastmile-platform.onrender.com/"   # Edgar will set the final domain
+        features_title: "Why Last-Mile"
+        footer_text: "© Last-Mile · lastmile-platform.onrender.com"
         features:
-          - title: "Smart routing"
-            description: "Automatically optimize routes and cut mileage."
-          - title: "Real-time tracking"
-            description: "Track every delivery and notify your customers."
-          - title: "Lower costs"
-            description: "More deliveries per hour, less fuel and idle time."
-    concept: "Plataforma de delivery y logística de última milla"
-    tagline: "Optimiza tu delivery con LastMile"
+          - title: "Your brand"
+            description: "Your customers see your company's name, not a middleman's."
+          - title: "Flat price, no per-delivery commission"
+            description: "One fixed monthly fee; extra deliveries don't cost you a commission."
+          - title: "Routing & real-time tracking"
+            description: "Plan your drivers' routes and let customers know where their delivery is."
+          - title: "Built for Mexico"
+            description: "CFDI 4.0 invoicing with Carta Porte, plus OXXO and SPEI payments."
+      pt:
+        title: "Last-Mile — Sua própria plataforma de entregas, com a sua marca"
+        subtitle: "Preço fixo e sem comissão por entrega. Rotas e rastreamento em tempo real."
+        description: "Last-Mile é a plataforma de entregas com a marca da sua empresa: rotas, rastreamento em tempo real e cobranças integradas. Preço fixo mensal, sem comissão por entrega."
+        keywords: "plataforma de entregas com marca própria, software de última milha, software para transportadora, software para entregas"
+        cta_text: "Entrar no programa piloto"
+        cta_link: "https://lastmile-platform.onrender.com/"   # Edgar definirá o domínio final
+        features_title: "Por que Last-Mile"
+        footer_text: "© Last-Mile · lastmile-platform.onrender.com"
+        features:
+          - title: "Com a sua marca"
+            description: "Seus clientes veem o nome da sua empresa, não o de um intermediário."
+          - title: "Preço fixo, sem comissão por entrega"
+            description: "Uma mensalidade fixa; cada entrega extra não gera comissão."
+          - title: "Rotas e rastreamento em tempo real"
+            description: "Organize as rotas dos seus entregadores e avise seus clientes onde está a entrega."
+    concept: "Tu propia plataforma de reparto, con tu marca, a precio fijo y sin comisión por envío"
+    tagline: "Tu reparto, tu marca, sin comisión por envío."
     audience:
-      demographic: "Empresas de delivery, restaurantes, retailers"
-      location: "Latinoamerica"
-      interests: ["logística", "delivery", "optimización", "tecnología"]
+      demographic: "Empresas de mensajería y paquetería y negocios con flota de reparto propia (B2B)"
+      location: "México primero; después los países de sus idiomas"
+      interests: ["logística", "reparto", "última milla", "facturación", "tecnología"]
       pain_points:
-        - "Costos altos de última milla"
-        - "Rutas ineficientes"
-        - "Falta de visibilidad en tiempo real"
-        - "Satisfacción del cliente baja"
-    
-    languages: [es, en]
+        - "Pagan comisión por cada envío a plataformas de terceros"
+        - "Sus clientes ven la marca del intermediario, no la suya"
+        - "Facturar con Carta Porte les quita tiempo"
+        - "Cobrar entregas sin un control claro de pagos"
+        - "No saben en tiempo real dónde van sus repartidores"
+
+    languages: [es, en, pt, fr, de, zh, ja, ko, ar, hi, it, nl]
+    active_languages: [es, en, pt]   # por ahora; los demás se activan agregándolos aquí
     primary_language: es
     timezone: America/Mexico_City
-    
+
     content:
       topics:
         es:
-          - "Como optimizar la ultima milla en tu negocio de delivery"
-          - "5 herramientas para mejorar tu logistica de delivery"
-          - "Guia completa: rutas de entrega eficientes"
-          - "Como reducir costos de delivery en un 30%"
-          - "Tracking en tiempo real: por que es essential"
-          - "Delivery sostenible: tendencias 2026"
-          - "Como escalar tu negocio de delivery"
-          - "Errores comunes en logistica de ultima milla"
+          - "Cómo tener tu propia plataforma de reparto con tu marca"
+          - "Comisión por envío vs. precio fijo: cómo calcular qué te conviene"
+          - "Carta Porte en reparto: qué necesita tu empresa de mensajería"
+          - "CFDI 4.0 para empresas de mensajería y paquetería: guía práctica"
+          - "Cómo cobrar entregas con OXXO y SPEI"
+          - "Rastreo en tiempo real: cómo avisar a tus clientes de su entrega"
+          - "Cómo organizar las rutas de reparto en tu ciudad"
+          - "Errores comunes en la logística de última milla"
+          - "Cómo bajar costos de reparto sin bajar el servicio"
+          - "Cómo crecer tu flota de reparto propia"
         en:
-          - "How to optimize last mile delivery for your business"
-          - "5 tools to improve your delivery logistics"
-          - "Complete guide: efficient delivery routes"
-          - "How to reduce delivery costs by 30%"
-          - "Real-time tracking: why it's essential"
-      tone: "Profesional, técnico, confiable"
-      style: "Datos y casos de éxito"
-      cta: "Ver demo gratis"
-    
+          - "How to run your own branded delivery platform"
+          - "Per-delivery commission vs. flat price: how to work out what pays off"
+          - "Real-time tracking: how to keep customers informed about their delivery"
+          - "How to plan delivery routes in your city"
+          - "Common last-mile logistics mistakes"
+        pt:
+          - "Como ter sua própria plataforma de entregas com a sua marca"
+          - "Comissão por entrega vs. preço fixo: como calcular o que compensa"
+          - "Rastreamento em tempo real: como avisar seus clientes sobre a entrega"
+          - "Erros comuns na logística de última milha"
+      tone: "Profesional, claro y directo (B2B)"
+      style: "Práctico, con casos de operación reales; sin cifras inventadas"
+      cta: "Únete al programa piloto"
+
     email:
-      from: "LastMile <info@lastmile-platform.com>"
+      # Remitente pendiente del dominio definitivo (hoy el sitio vive en Render).
+      from: "Last-Mile <info@lastmile-platform.com>"
       sequences:
         demo:
           delay_hours: 0
@@ -318,39 +406,104 @@ projects:
           delay_hours: 24
           trigger: "24h después de demo"
           languages: [es, en]
-    
+
+    # Planes reales (MXN/mes, precio fijo, sin comisión por envío).
     products:
       - name: "Starter"
-        price: 0
-        currency: USD
+        price: 999
+        currency: MXN
         stripe_link: "#"
         features: ["100 entregas/mes", "Dashboard básico", "Soporte email"]
-      - name: "Professional"
-        price: 99
-        currency: USD
+      - name: "Pro"
+        price: 2499
+        currency: MXN
         stripe_link: "#"
         features: ["1000 entregas/mes", "Rutas optimizadas", "Tracking en tiempo real", "Soporte prioritario"]
+        popular: true
       - name: "Enterprise"
-        price: 0
-        currency: USD
+        price: 5999
+        currency: MXN
         stripe_link: "#"
         features: ["Entregas ilimitadas", "API completa", "Soporte dedicado", "SLA garantizado"]
-        note: "Contactar para precio"
-    
+
+    seo:
+      target_keywords:
+        es: ["plataforma de reparto marca propia", "software de última milla", "software para mensajería", "software para paquetería", "carta porte reparto", "sistema de reparto sin comisión"]
+        en: ["white label delivery platform", "last mile delivery software", "courier management software"]
+        pt: ["plataforma de entregas marca própria", "software de última milha"]
+
+    # Prospección B2B blindada (mismo esquema que tuialista; ver PROSPECCION.md).
+    # `enabled` = descubrir; `send_enabled` = meter leads a Instantly. El envío
+    # queda APAGADO hasta que el dueño complete cuentas y el chequeo previo salga
+    # limpio:  python scripts/prospect.py preflight lastmile
+    prospecting:
+      enabled: true
+      send_enabled: false
+      provider: instantly            # Resend y Google Workspace prohíben correo frío
+      sources: [denue]               # denue (MX oficial) | places (solo halla la web)
+      countries: [MX]
+      # La fuente DENUE de este repo busca por PALABRA (BuscarEntidad/{condición}),
+      # no por código SCIAN. Las palabras apuntan a estas clases SCIAN 2018:
+      #   492110 Servicios de mensajería y paquetería foránea
+      #   492210 Servicios de mensajería y paquetería local
+      # `scian` es referencia (el motor aún no filtra por código).
+      categories:
+        - "mensajería"
+        - "paquetería"
+        - "reparto"
+      scian: [492110, 492210]
+      locations:                     # solo para la fuente places (y SEO programático)
+        - "Ciudad de México"
+        - "Guadalajara"
+        - "Monterrey"
+      language: es
+      max_discover_per_run: 20
+      max_emails_per_day: 60         # tope duro; el warmup manda por debajo
+      allow_catch_all: false
+      sending:
+        domain: ""                   # DECISIÓN DEL DUEÑO: dominio aparte del de la marca
+        domain_ready_since: ""       # AAAA-MM-DD cuando tenga SPF/DKIM/DMARC y warmup
+        mailboxes: 0
+        max_per_mailbox: 30
+      guard:
+        max_bounce_rate: 0.03
+        max_unsubscribe_rate: 0.02
+        min_sample: 30
+      sender:
+        from_name: "Edgar de Last-Mile"
+        company: "Last-Mile"
+        address: ""                  # DECISIÓN DEL DUEÑO: calle y número, colonia, CP, ciudad, país
+        privacy_url: ""              # DECISIÓN DEL DUEÑO: aviso de privacidad publicado
+        lia_url: ""
+      # Oferta por idioma: programa piloto con configuración gratis.
+      offer:
+        es:
+          hook: "su propia plataforma de reparto, con su marca"
+          cta_url: "https://lastmile-platform.onrender.com/"   # Edgar pondrá el dominio final
+          pitch: "Last-Mile es una plataforma de reparto con la marca de su empresa: rutas, rastreo en tiempo real para sus clientes, CFDI 4.0 con Carta Porte y cobros por OXXO y SPEI, a precio fijo y sin comisión por envío. Estamos abriendo un programa piloto con la configuración gratis. ¿Le interesa que le cuente cómo funciona? {cta_url}"
+        # Solo se usa si se agregan US o CA a `countries`.
+        en:
+          hook: "your own delivery platform, under your brand"
+          cta_url: "https://lastmile-platform.onrender.com/"
+          pitch: "Last-Mile is a delivery platform under your company's brand: routing and real-time tracking for your customers, at a flat monthly price with no per-delivery commission. We're opening a pilot program with free setup. Would you like me to show you how it works? {cta_url}"
+
     deploy:
       repo: uri2203/lastmile-platform
       # La rama de ESE repo es `master`, no `main`: con `main` el deploy moria
       # siempre con "Remote branch main not found in upstream origin".
       branch: master
       folder: "/"
-      # Apagado A PROPOSITO: lastmile-platform no tiene GitHub Pages y el
-      # dominio lastmile-platform.com no resuelve todavia, asi que publicar
-      # landings ahi solo meteria HTML en el repo de la aplicacion sin que
-      # nadie las vea. Ponlo en true el dia que el sitio exista.
+      # Apagado A PROPOSITO: lastmile-platform no tiene GitHub Pages (el sitio
+      # vive en Render, lastmile-platform.onrender.com), asi que publicar
+      # landings en el repo solo meteria HTML en la aplicacion sin que nadie
+      # las vea. Ponlo en true el dia que haya donde servir /lp/.
       auto_deploy: false
 
   # ─────────────────────────────────────────────────────
-  # TUIALISTA — Servicio de IA personalizado
+  # TUIALISTA — El papeleo de tu negocio, hecho en tu computadora, sin aprender IA
+  # Licencia mensual por agente (USD), 7 días de prueba, 6 idiomas.
+  # Privacidad, texto EXACTO: "Tus archivos no salen de tu computadora. La IA en
+  # la nube solo si tú la prendes." (nunca "tus datos nunca salen").
   # ─────────────────────────────────────────────────────
   tuialista:
     name: TuIAlista
@@ -368,140 +521,193 @@ projects:
       text: "#0f1922"
     landing:   # contenido de la landing por idioma (usado por el generador SEO)
       es:
-        title: "TuIAlista — Agentes de IA que corren en tu equipo"
-        subtitle: "IA local para tu negocio: automatiza documentos, Excel, facturas y más sin que tus datos salgan de tu computadora."
-        description: "Agentes de IA locales para documentos, Excel, base de datos, facturas y fiscal. Tus archivos nunca salen de tu equipo. Prueba 7 días gratis, cancela cuando quieras."
-        keywords: "agentes de IA, IA local, automatización, facturas, fiscal, Excel, privacidad de datos"
-        cta_text: "Ver catálogo de agentes"
+        title: "TuIAlista — Tu negocio, en orden, sin aprender IA"
+        subtitle: "El papeleo de tu negocio, hecho en tu computadora: quién te debe, las facturas del mes, los complementos de pago, contratos y Excel."
+        description: "Agentes que hacen el papeleo de tu negocio en tu computadora, sin aprender IA: quién te debe, facturas del mes, complementos de pago, contratos y Excel. Tus archivos no salen de tu computadora. La IA en la nube solo si tú la prendes. Desde 19 USD al mes por agente, 7 días de prueba."
+        keywords: "quién me debe facturas, revisar facturas del mes, complementos de pago pendientes, contratos para mi negocio, ordenar excel, papeleo de negocio"
+        cta_text: "Ver agentes y precios"
         cta_link: "https://tuialista.com/catalogo/"
-        features_title: "Por qué TuIAlista"
+        features_title: "Qué resuelve TuIAlista"
         footer_text: "© TuIAlista · tuialista.com"
+        privacy: "Tus archivos no salen de tu computadora. La IA en la nube solo si tú la prendes."
         features:
-          - title: "100% local y privado"
-            description: "Los agentes procesan tus archivos en tu propio equipo. Tus datos no se envían a la nube."
-          - title: "Catálogo de 16 agentes"
-            description: "Documentos, Excel, base de datos, facturas, fiscal, nóminas, contratos y más."
-          - title: "Prueba de 7 días"
-            description: "Empieza gratis y cancela cuando quieras desde tu portal."
+          - title: "Quién te debe"
+            description: "Ve qué clientes te deben y cuánto. Pruébalo gratis en tuialista.com/herramientas/quien-te-debe/."
+          - title: "Facturas del mes y complementos de pago"
+            description: "Revisa las facturas XML del mes, cruza cada factura PPD con sus complementos de pago y marca lo que no cuadra."
+          - title: "Contratos, Excel y más"
+            description: "16 agentes, cada uno para una tarea concreta del negocio. Solo pagas los que usas."
+          - title: "Tu privacidad, clara"
+            description: "Tus archivos no salen de tu computadora. La IA en la nube solo si tú la prendes."
+          - title: "Desde 19 USD al mes por agente"
+            description: "Licencia mensual por agente con 7 días de prueba. Cancela cuando quieras desde tu portal."
       en:
-        title: "TuIAlista — AI agents that run on your computer"
-        subtitle: "Local AI for your business: automate documents, Excel, invoices and more without your data ever leaving your computer."
-        description: "Local AI agents for documents, Excel, databases, invoices and tax. Your files never leave your device. 7-day free trial, cancel anytime."
-        keywords: "AI agents, local AI, automation, invoices, tax, Excel, data privacy"
-        cta_text: "View agent catalog"
+        title: "TuIAlista — Your business, in order, without learning AI"
+        subtitle: "Your business paperwork, done on your computer: who owes you, this month's invoices, payment receipts, contracts and Excel."
+        description: "Agents that handle your business paperwork on your computer, without learning AI: who owes you, monthly invoices, payment receipts, contracts and Excel. Your files don't leave your computer. Cloud AI only if you turn it on. From USD 19 per agent per month, 7-day trial."
+        keywords: "who owes me money invoices, check monthly invoices, unpaid invoices tracker, business contracts, clean up excel, business paperwork automation"
+        cta_text: "See agents and pricing"
         cta_link: "https://tuialista.com/catalogo/"
-        features_title: "Why TuIAlista"
+        features_title: "What TuIAlista handles"
         footer_text: "© TuIAlista · tuialista.com"
+        privacy: "Your files don't leave your computer. Cloud AI only if you turn it on."
         features:
-          - title: "100% local & private"
-            description: "Agents process your files on your own machine. Your data is never sent to the cloud."
-          - title: "Catalog of 16 agents"
-            description: "Documents, Excel, databases, invoices, tax, payroll, contracts and more."
-          - title: "7-day trial"
-            description: "Start free and cancel anytime from your portal."
+          - title: "Who owes you"
+            description: "See which customers owe you and how much. Try the free tool at tuialista.com/herramientas/quien-te-debe/."
+          - title: "Monthly invoices & payment receipts"
+            description: "Check this month's XML invoices, match each deferred-payment invoice with its payment receipts and flag what doesn't add up."
+          - title: "Contracts, Excel and more"
+            description: "16 agents, each for one concrete business task. You only pay for the ones you use."
+          - title: "Privacy, stated plainly"
+            description: "Your files don't leave your computer. Cloud AI only if you turn it on."
+          - title: "From USD 19 per agent per month"
+            description: "Monthly license per agent with a 7-day trial. Cancel anytime from your portal."
       pt:
-        title: "TuIAlista — Agentes de IA que rodam no seu computador"
-        subtitle: "IA local para o seu negócio: automatize documentos, Excel, notas fiscais e mais sem que seus dados saiam do seu computador."
-        description: "Agentes de IA locais para documentos, Excel, banco de dados, notas fiscais e fiscal. Seus arquivos nunca saem do seu equipamento. Teste 7 dias grátis, cancele quando quiser."
-        keywords: "agentes de IA, IA local, automação, notas fiscais, fiscal, Excel, privacidade de dados"
-        cta_text: "Ver catálogo de agentes"
+        title: "TuIAlista — Seu negócio em ordem, sem aprender IA"
+        subtitle: "A papelada do seu negócio, feita no seu computador: quem te deve, as notas do mês, comprovantes de pagamento, contratos e Excel."
+        description: "Agentes que cuidam da papelada do seu negócio no seu computador, sem aprender IA: quem te deve, notas do mês, comprovantes de pagamento, contratos e Excel. Seus arquivos não saem do seu computador. IA na nuvem só se você ligar. A partir de 19 USD por agente ao mês, 7 dias de teste."
+        keywords: "quem me deve, conferir notas do mês, contas a receber, contratos para empresa, organizar excel, papelada do negócio"
+        cta_text: "Ver agentes e preços"
         cta_link: "https://tuialista.com/catalogo/"
-        features_title: "Por que TuIAlista"
+        features_title: "O que o TuIAlista resolve"
         footer_text: "© TuIAlista · tuialista.com"
+        privacy: "Seus arquivos não saem do seu computador. IA na nuvem só se você ligar."
         features:
-          - title: "100% local e privado"
-            description: "Os agentes processam seus arquivos no seu próprio computador. Seus dados não são enviados para a nuvem."
-          - title: "Catálogo de 16 agentes"
-            description: "Documentos, Excel, banco de dados, notas fiscais, fiscal, folha de pagamento, contratos e mais."
-          - title: "Teste de 7 dias"
-            description: "Comece grátis e cancele quando quiser no seu portal."
+          - title: "Quem te deve"
+            description: "Veja quais clientes te devem e quanto. Teste grátis em tuialista.com/herramientas/quien-te-debe/."
+          - title: "Notas do mês e pagamentos"
+            description: "Confira as notas XML do mês, cruze cada nota a prazo com seus comprovantes de pagamento e marque o que não bate."
+          - title: "Contratos, Excel e mais"
+            description: "16 agentes, cada um para uma tarefa concreta do negócio. Você paga só os que usa."
+          - title: "Privacidade sem rodeios"
+            description: "Seus arquivos não saem do seu computador. IA na nuvem só se você ligar."
+          - title: "A partir de 19 USD por agente ao mês"
+            description: "Licença mensal por agente com 7 dias de teste. Cancele quando quiser no seu portal."
       fr:
-        title: "TuIAlista — Des agents d'IA qui tournent sur votre ordinateur"
-        subtitle: "L'IA locale pour votre entreprise : automatisez documents, Excel, factures et plus sans que vos données quittent votre ordinateur."
-        description: "Des agents d'IA locaux pour documents, Excel, bases de données, factures et fiscalité. Vos fichiers ne quittent jamais votre appareil. Essai gratuit de 7 jours, annulez quand vous voulez."
-        keywords: "agents d'IA, IA locale, automatisation, factures, fiscalité, Excel, confidentialité des données"
-        cta_text: "Voir le catalogue d'agents"
+        title: "TuIAlista — Votre entreprise en ordre, sans apprendre l'IA"
+        subtitle: "La paperasse de votre entreprise, faite sur votre ordinateur : qui vous doit de l'argent, les factures du mois, les justificatifs de paiement, les contrats et Excel."
+        description: "Des agents qui font la paperasse de votre entreprise sur votre ordinateur, sans apprendre l'IA : qui vous doit de l'argent, factures du mois, justificatifs de paiement, contrats et Excel. Vos fichiers ne quittent pas votre ordinateur. L'IA dans le cloud seulement si vous l'activez. À partir de 19 USD par agent et par mois, essai de 7 jours."
+        keywords: "qui me doit de l'argent, vérifier les factures du mois, factures impayées, contrats entreprise, organiser excel, paperasse entreprise"
+        cta_text: "Voir les agents et les prix"
         cta_link: "https://tuialista.com/catalogo/"
-        features_title: "Pourquoi TuIAlista"
+        features_title: "Ce que TuIAlista prend en charge"
         footer_text: "© TuIAlista · tuialista.com"
+        privacy: "Vos fichiers ne quittent pas votre ordinateur. L'IA dans le cloud seulement si vous l'activez."
         features:
-          - title: "100% local et privé"
-            description: "Les agents traitent vos fichiers sur votre propre machine. Vos données ne sont pas envoyées dans le cloud."
-          - title: "Catalogue de 16 agents"
-            description: "Documents, Excel, bases de données, factures, fiscalité, paie, contrats et plus."
-          - title: "Essai de 7 jours"
-            description: "Commencez gratuitement et annulez quand vous voulez depuis votre portail."
+          - title: "Qui vous doit de l'argent"
+            description: "Voyez quels clients vous doivent et combien. Outil gratuit sur tuialista.com/herramientas/quien-te-debe/."
+          - title: "Factures du mois et paiements"
+            description: "Vérifiez les factures XML du mois, rapprochez chaque facture à paiement différé de ses justificatifs et repérez ce qui ne colle pas."
+          - title: "Contrats, Excel et plus"
+            description: "16 agents, chacun pour une tâche précise de l'entreprise. Vous ne payez que ceux que vous utilisez."
+          - title: "La confidentialité, clairement"
+            description: "Vos fichiers ne quittent pas votre ordinateur. L'IA dans le cloud seulement si vous l'activez."
+          - title: "À partir de 19 USD par agent et par mois"
+            description: "Licence mensuelle par agent avec essai de 7 jours. Annulez quand vous voulez depuis votre portail."
       de:
-        title: "TuIAlista — KI-Agenten, die auf deinem Rechner laufen"
-        subtitle: "Lokale KI für dein Business: automatisiere Dokumente, Excel, Rechnungen und mehr, ohne dass deine Daten deinen Computer verlassen."
-        description: "Lokale KI-Agenten für Dokumente, Excel, Datenbanken, Rechnungen und Steuern. Deine Dateien verlassen nie dein Gerät. 7 Tage kostenlos testen, jederzeit kündbar."
-        keywords: "KI-Agenten, lokale KI, Automatisierung, Rechnungen, Steuern, Excel, Datenschutz"
-        cta_text: "Agenten-Katalog ansehen"
+        title: "TuIAlista — Dein Business in Ordnung, ohne KI lernen zu müssen"
+        subtitle: "Der Papierkram deines Unternehmens, erledigt auf deinem Computer: wer dir Geld schuldet, die Rechnungen des Monats, Zahlungsbelege, Verträge und Excel."
+        description: "Agenten, die den Papierkram deines Unternehmens auf deinem Computer erledigen, ohne dass du KI lernen musst: wer dir Geld schuldet, Monatsrechnungen, Zahlungsbelege, Verträge und Excel. Deine Dateien verlassen deinen Computer nicht. Cloud-KI nur, wenn du sie einschaltest. Ab 19 USD pro Agent und Monat, 7 Tage Test."
+        keywords: "wer schuldet mir Geld, Monatsrechnungen prüfen, offene Rechnungen, Verträge für Unternehmen, Excel aufräumen, Papierkram Unternehmen"
+        cta_text: "Agenten und Preise ansehen"
         cta_link: "https://tuialista.com/catalogo/"
-        features_title: "Warum TuIAlista"
+        features_title: "Was TuIAlista erledigt"
         footer_text: "© TuIAlista · tuialista.com"
+        privacy: "Deine Dateien verlassen deinen Computer nicht. Cloud-KI nur, wenn du sie einschaltest."
         features:
-          - title: "100% lokal & privat"
-            description: "Die Agenten verarbeiten deine Dateien auf deinem eigenen Rechner. Deine Daten werden nicht in die Cloud gesendet."
-          - title: "Katalog mit 16 Agenten"
-            description: "Dokumente, Excel, Datenbanken, Rechnungen, Steuern, Lohn, Verträge und mehr."
-          - title: "7-Tage-Test"
-            description: "Starte kostenlos und kündige jederzeit über dein Portal."
-    concept: "Servicio de IA personalizado para profesionales y empresas"
-    tagline: "Tu asistente IA, a tu medida"
+          - title: "Wer dir Geld schuldet"
+            description: "Sieh, welche Kunden dir wie viel schulden. Kostenloses Tool auf tuialista.com/herramientas/quien-te-debe/."
+          - title: "Monatsrechnungen & Zahlungen"
+            description: "Prüfe die XML-Rechnungen des Monats, gleiche jede Rechnung mit späterer Zahlung mit ihren Zahlungsbelegen ab und markiere, was nicht passt."
+          - title: "Verträge, Excel und mehr"
+            description: "16 Agenten, jeder für eine konkrete Aufgabe im Unternehmen. Du zahlst nur, was du nutzt."
+          - title: "Datenschutz, klar gesagt"
+            description: "Deine Dateien verlassen deinen Computer nicht. Cloud-KI nur, wenn du sie einschaltest."
+          - title: "Ab 19 USD pro Agent und Monat"
+            description: "Monatliche Lizenz pro Agent mit 7 Tagen Test. Jederzeit über dein Portal kündbar."
+      it:
+        title: "TuIAlista — La tua attività in ordine, senza imparare l'IA"
+        subtitle: "Le pratiche della tua attività, fatte sul tuo computer: chi ti deve soldi, le fatture del mese, le ricevute di pagamento, i contratti ed Excel."
+        description: "Agenti che sbrigano le pratiche della tua attività sul tuo computer, senza imparare l'IA: chi ti deve soldi, fatture del mese, ricevute di pagamento, contratti ed Excel. I tuoi file non escono dal tuo computer. L'IA nel cloud solo se la attivi tu. Da 19 USD per agente al mese, 7 giorni di prova."
+        keywords: "chi mi deve soldi, controllare le fatture del mese, fatture non pagate, contratti per aziende, riordinare excel, pratiche aziendali"
+        cta_text: "Vedi agenti e prezzi"
+        cta_link: "https://tuialista.com/catalogo/"
+        features_title: "Cosa risolve TuIAlista"
+        footer_text: "© TuIAlista · tuialista.com"
+        privacy: "I tuoi file non escono dal tuo computer. L'IA nel cloud solo se la attivi tu."
+        features:
+          - title: "Chi ti deve soldi"
+            description: "Vedi quali clienti ti devono e quanto. Strumento gratuito su tuialista.com/herramientas/quien-te-debe/."
+          - title: "Fatture del mese e pagamenti"
+            description: "Controlla le fatture XML del mese, abbina ogni fattura a pagamento differito alle sue ricevute e segnala ciò che non torna."
+          - title: "Contratti, Excel e altro"
+            description: "16 agenti, ognuno per un compito concreto dell'attività. Paghi solo quelli che usi."
+          - title: "Privacy, detta chiaramente"
+            description: "I tuoi file non escono dal tuo computer. L'IA nel cloud solo se la attivi tu."
+          - title: "Da 19 USD per agente al mese"
+            description: "Licenza mensile per agente con 7 giorni di prova. Disdici quando vuoi dal tuo portale."
+    concept: "El papeleo de tu negocio, hecho en tu computadora, sin aprender IA"
+    tagline: "Tu negocio, en orden, sin aprender IA."
     audience:
-      demographic: "Profesionales, empresas, emprendedores"
-      location: "Global (LATAM, España, USA)"
-      interests: ["inteligencia artificial", "automatización", "productividad", "innovación"]
+      demographic: "Dueños de negocios pequeños y medianos, despachos contables y profesionales independientes que no quieren aprender IA"
+      location: "Mundial en 6 idiomas (es, en, pt, fr, de, it); México primero"
+      interests: ["administración del negocio", "facturación", "cobranza", "contratos", "Excel", "privacidad"]
       pain_points:
-        - "No saben cómo usar IA en su negocio"
-        - "Herramientas de IA son demasiado genéricas"
-        - "Falta de tiempo para implementar IA"
-        - "No tienen equipo técnico de IA"
-    
-    languages: [es, en, pt, fr, de]
+        - "No saben con claridad quién les debe y cuánto"
+        - "Revisar las facturas del mes y los complementos de pago les quita horas"
+        - "Arman contratos y reportes de Excel a mano"
+        - "No quieren aprender IA ni subir sus archivos a la nube"
+
+    languages: [es, en, pt, fr, de, it]
     primary_language: es
     timezone: America/Mexico_City
 
     content:
       topics:
         es:
-          - "Como implementar IA en tu negocio en 2026"
-          - "5 casos de uso de IA para empresarios"
-          - "Guia completa: asistentes IA para tu empresa"
-          - "IA generativa: como aprovecharla al maximo"
-          - "Automatiza tu negocio con herramientas de IA"
-          - "El futuro del trabajo: IA y productividad"
-          - "Por que tu negocio necesita un asistente IA"
-          - "ROI de implementar IA en tu empresa"
+          - "Cómo saber quién te debe: revisa tus facturas pendientes de cobro"
+          - "Facturas del mes: cómo revisarlas antes del cierre"
+          - "Complementos de pago: cómo detectar los que faltan"
+          - "Facturas PPD y PUE: qué revisar cada mes"
+          - "Qué debe llevar un contrato de servicios para tu negocio"
+          - "Cómo ordenar un Excel de clientes y cobranza"
+          - "Cómo hacer reportes de Excel sin aprender IA"
+          - "IA en tu computadora vs. IA en la nube: qué conviene para los archivos de tu negocio"
+          - "Papeleo de un negocio pequeño: tareas que puedes dejarle a un agente"
         en:
-          - "How to implement AI in your business in 2026"
-          - "5 AI use cases for entrepreneurs"
-          - "Complete guide: AI assistants for your company"
-          - "Generative AI: how to maximize it"
-          - "Automate your business with AI tools"
+          - "How to know who owes you: review your unpaid invoices"
+          - "Monthly invoices: how to check them before closing the month"
+          - "What a service contract for your business should include"
+          - "How to clean up a customer and collections spreadsheet in Excel"
+          - "AI on your computer vs. cloud AI: what's best for your business files"
         pt:
-          - "Como implementar IA no seu negócio em 2026"
-          - "5 casos de uso de IA para empreendedores"
-          - "Guia completo: assistentes de IA para sua empresa"
-          - "IA generativa: como aproveitá-la ao máximo"
-          - "Automatize seu negócio com ferramentas de IA"
+          - "Como saber quem te deve: revise suas contas a receber"
+          - "Notas do mês: como conferir antes do fechamento"
+          - "O que um contrato de prestação de serviços deve ter"
+          - "Como organizar uma planilha de clientes e cobranças no Excel"
+          - "IA no seu computador vs. IA na nuvem: o que é melhor para os arquivos do seu negócio"
         fr:
-          - "Comment mettre en place l'IA dans votre entreprise en 2026"
-          - "5 cas d'usage de l'IA pour les entrepreneurs"
-          - "Guide complet : assistants IA pour votre entreprise"
-          - "IA générative : comment en tirer le meilleur parti"
-          - "Automatisez votre entreprise avec des outils d'IA"
+          - "Comment savoir qui vous doit de l'argent : vérifiez vos factures impayées"
+          - "Factures du mois : comment les vérifier avant la clôture"
+          - "Ce que doit contenir un contrat de prestation de services"
+          - "Comment organiser un tableau Excel de clients et de relances"
+          - "IA sur votre ordinateur ou IA dans le cloud : que choisir pour les fichiers de votre entreprise"
         de:
-          - "Wie du KI 2026 in deinem Unternehmen einführst"
-          - "5 KI-Anwendungsfälle für Unternehmer"
-          - "Kompletter Leitfaden: KI-Assistenten für dein Unternehmen"
-          - "Generative KI: so nutzt du sie optimal"
-          - "Automatisiere dein Business mit KI-Tools"
-      tone: "Moderno, innovador, accesible"
-      style: "Educativo con ejemplos prácticos"
-      cta: "Prueba gratis"
-    
+          - "Wer schuldet dir Geld? So prüfst du offene Rechnungen"
+          - "Monatsrechnungen: so prüfst du sie vor dem Monatsabschluss"
+          - "Was in einen Dienstleistungsvertrag gehört"
+          - "So räumst du eine Excel-Liste mit Kunden und Forderungen auf"
+          - "KI auf dem eigenen Computer oder in der Cloud: was passt für deine Geschäftsdateien"
+        it:
+          - "Come sapere chi ti deve soldi: controlla le fatture non pagate"
+          - "Fatture del mese: come controllarle prima della chiusura"
+          - "Cosa deve contenere un contratto di servizi"
+          - "Come riordinare un foglio Excel di clienti e incassi"
+          - "IA sul tuo computer o IA nel cloud: cosa conviene per i file della tua attività"
+      tone: "Claro, directo y práctico; por tarea concreta, sin jerga de IA"
+      style: "Educativo con ejemplos de tareas reales del negocio"
+      cta: "Prueba 7 días"
+
     email:
       from: "TuIAlista <hello@tuialista.com>"
       sequences:
@@ -517,31 +723,55 @@ projects:
           delay_hours: 168
           trigger: "7 días después de nurture"
           languages: [es, en]
-    
+
+    # Modelo real: licencia mensual POR AGENTE en USD, 7 días de prueba.
+    # products[0] es el más barato (el motor lo usa como "desde").
     products:
-      - name: "Free"
-        price: 0
-        currency: USD
-        stripe_link: "#"
-        features: ["100 consultas/mes", "IA básica", "Sin integraciones"]
-      - name: "Pro"
-        price: 29
-        currency: USD
-        stripe_link: "#"
-        features: ["Consultas ilimitadas", "IA avanzada", "Integraciones", "Soporte prioritario"]
-      - name: "Enterprise"
-        price: 0
-        currency: USD
-        stripe_link: "#"
-        features: ["Todo Pro", "API dedicada", "Personalización completa", "SLA 99.9%"]
-        note: "Contactar para precio"
-    
+      - {name: "Agente Documentos", price: 19, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Garantías", price: 29, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Trámites", price: 29, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Contratos personales", price: 29, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Actas", price: 39, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Correo", price: 39, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Excel", price: 59, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Base de datos", price: 59, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Inventario", price: 79, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Conocimiento", price: 79, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Documentación técnica", price: 89, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Facturas", price: 99, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/", popular: true}
+      - {name: "Agente Nóminas", price: 99, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Fiscal", price: 119, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente Contratos", price: 129, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+      - {name: "Agente AS/400", price: 349, currency: USD, trial_days: 7, stripe_link: "https://tuialista.com/catalogo/"}
+
     # Gobierno: operación diaria autónoma (habilitado, prioridad, cuota)
     governance:
       enabled: true
       priority: 90
       articles_per_day: 2
-      brand_voice: "moderno, claro y directo; enfatiza privacidad e IA local"
+      brand_voice: "claro y directo, por tarea concreta (quién te debe, facturas del mes, complementos de pago, contratos, Excel); sin jerga de IA; privacidad con el texto exacto: 'Tus archivos no salen de tu computadora. La IA en la nube solo si tú la prendes.'"
+
+    # SEO programático: solo se arma una página giro×ciudad×idioma si tiene al
+    # menos `min_unique_facts` datos PROPIOS de esa combinación (además de la
+    # plantilla), y aun así va a la bandeja de revisión (scripts/review.py) y no
+    # se publica hasta que un humano la apruebe. Sin datos locales reales, no
+    # sale ninguna página: llena `facts.by_location` / `facts.by_combo` con
+    # datos verificables (no inventados) para activar cada ciudad.
+    programmatic:
+      min_unique_facts: 3
+      categories: ["despachos contables", "asesores fiscales"]
+      locations: ["Ciudad de México", "Guadalajara", "Monterrey"]
+      facts:
+        by_category:
+          "despachos contables":
+            es:
+              - "El agente de Facturas revisa las facturas XML del mes y cruza cada factura PPD con sus complementos de pago por UUID."
+              - "Marca descuadres y facturas duplicadas para que el despacho las revise antes del cierre."
+          "asesores fiscales":
+            es:
+              - "El agente de Facturas cruza cada factura PPD con sus complementos de pago y señala los que faltan."
+        by_location: {}
+        by_combo: {}
 
     # Prospección B2B blindada (ver PROSPECCION.md). `enabled` = descubrir;
     # `send_enabled` = meter leads a Instantly. El envío queda APAGADO hasta que
@@ -582,47 +812,56 @@ projects:
         lia_url: ""                  # Brasil: evaluación de interés legítimo publicada
       # Oferta por idioma. Sin oferta en un idioma, ese país no se contacta.
       # Sin promesas de privacidad absolutas: hoy algunas funciones usan IA externa.
+      # Primer contacto = invitación a la herramienta GRATIS (ya publicada):
+      # https://tuialista.com/herramientas/quien-te-debe/
       offer:
         es:
-          hook: "revisar las facturas del mes en minutos"
+          hook: "una herramienta gratuita para ver quién le debe"
+          cta_url: "https://tuialista.com/herramientas/quien-te-debe/"
           # Verificado contra tuialista PR #31 (agente de Facturas, «Revisa mis
           # facturas del mes»): filtra por mes, cruza cada PPD con sus
           # complementos de pago por UUID y marca descuadres y duplicados, en la
           # PC y sin IA. Mientras el PR #31 no esté publicado en el instalador,
           # NO encender el envío con este texto.
-          pitch: "TuIAlista es un programa que corre en la computadora del despacho: revisa las facturas XML del mes, cruza cada factura PPD con sus complementos de pago y le marca lo que no cuadra. ¿Le interesa que le mande una prueba?"
+          pitch: "Le comparto una herramienta gratuita para ver qué clientes le deben: {cta_url} — Si le sirve, TuIAlista también es un programa que corre en la computadora del despacho: revisa las facturas XML del mes, cruza cada factura PPD con sus complementos de pago y le marca lo que no cuadra. ¿Le interesa que le mande una prueba?"
 
     # SEO — keywords objetivo por idioma (alimentan inteligencia + recomendaciones)
     seo:
       target_keywords:
         es:
-          - "software de facturación con ia"
-          - "automatizar facturación cfdi"
-          - "ia local para empresas"
+          - "quién me debe facturas"
+          - "revisar facturas del mes"
+          - "complementos de pago pendientes"
+          - "facturas ppd sin complemento de pago"
+          - "contrato de servicios para negocio"
           - "automatizar excel con ia"
-          - "ia que no sube datos a la nube"
-          - "mejor software de facturación 2026"
+          - "ia local para empresas"
         en:
-          - "ai invoicing software"
+          - "who owes me money invoices"
+          - "unpaid invoices tracker"
           - "automate excel with ai"
           - "local ai for business"
-          - "private ai for companies"
-          - "best ai automation tool 2026"
+          - "business paperwork automation"
         pt:
-          - "software de nota fiscal com ia"
+          - "contas a receber planilha"
+          - "conferir notas fiscais do mês"
           - "automatizar excel com ia"
           - "ia local para empresas"
-          - "ia privada para empresas"
         fr:
-          - "logiciel de facturation avec ia"
+          - "suivi des factures impayées"
+          - "vérifier les factures du mois"
           - "automatiser excel avec ia"
           - "ia locale pour entreprise"
-          - "ia privée pour entreprise"
         de:
-          - "ki rechnungssoftware"
+          - "offene rechnungen übersicht"
+          - "monatsrechnungen prüfen"
           - "excel mit ki automatisieren"
           - "lokale ki für unternehmen"
-          - "private ki für unternehmen"
+        it:
+          - "fatture non pagate"
+          - "controllare fatture del mese"
+          - "automatizzare excel con ia"
+          - "ia locale per aziende"
 
     deploy:
       repo: uri2203/tuialista-site

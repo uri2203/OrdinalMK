@@ -1,0 +1,283 @@
+{
+  "project": "tuialista",
+  "_nota": "Respuestas para borradores (Edgar aprueba antes de enviar). Solo datos que el producto ya afirma en projects.yaml; {dato} sale de common.product_facts. Patrones sin acentos y en minúsculas.",
+  "entries": [
+    {
+      "id": "precio",
+      "patterns": {
+        "es": [
+          "precio",
+          "cuanto cuesta",
+          "costo",
+          "cuanto sale",
+          "tarifa",
+          "cuanto cobran"
+        ],
+        "en": [
+          "price",
+          "pricing",
+          "how much",
+          "cost"
+        ],
+        "pt": [
+          "preco",
+          "quanto custa",
+          "valor",
+          "custo"
+        ],
+        "fr": [
+          "prix",
+          "combien",
+          "tarif",
+          "cout"
+        ]
+      },
+      "answer": {
+        "es": "Cada agente tiene su licencia mensual, desde {price_from} {currency} al mes, y solo paga los que usa. Todos tienen {trial_days} días de prueba.",
+        "en": "Each agent has its own monthly license, from {price_from} {currency} per month, and you only pay for the ones you use. All of them have a {trial_days}-day trial.",
+        "pt": "Cada agente tem sua licença mensal, a partir de {price_from} {currency} por mês, e vocês pagam só os que usam. Todos têm {trial_days} dias de teste.",
+        "fr": "Chaque agent a sa licence mensuelle, à partir de {price_from} {currency} par mois, et vous ne payez que ceux que vous utilisez. Tous ont {trial_days} jours d'essai."
+      }
+    },
+    {
+      "id": "prueba",
+      "patterns": {
+        "es": [
+          "prueba",
+          "probar",
+          "demo",
+          "trial"
+        ],
+        "en": [
+          "trial",
+          "try it",
+          "demo",
+          "test it"
+        ],
+        "pt": [
+          "teste",
+          "testar",
+          "demonstracao"
+        ],
+        "fr": [
+          "essai",
+          "essayer",
+          "demo"
+        ]
+      },
+      "answer": {
+        "es": "Hay {trial_days} días de prueba por agente.",
+        "en": "There is a {trial_days}-day trial per agent.",
+        "pt": "Há {trial_days} dias de teste por agente.",
+        "fr": "Il y a {trial_days} jours d'essai par agent."
+      }
+    },
+    {
+      "id": "cancelar",
+      "patterns": {
+        "es": [
+          "cancelar",
+          "contrato forzoso",
+          "plazo forzoso",
+          "permanencia"
+        ],
+        "en": [
+          "cancel",
+          "contract",
+          "commitment"
+        ],
+        "pt": [
+          "cancelar",
+          "fidelidade",
+          "contrato"
+        ],
+        "fr": [
+          "annuler",
+          "resilier",
+          "engagement"
+        ]
+      },
+      "answer": {
+        "es": "La licencia es mensual y puede cancelarla cuando quiera desde su portal.",
+        "en": "The license is monthly and you can cancel anytime from your portal.",
+        "pt": "A licença é mensal e vocês podem cancelar quando quiserem no portal.",
+        "fr": "La licence est mensuelle et vous pouvez résilier quand vous voulez depuis votre portail."
+      }
+    },
+    {
+      "id": "privacidad",
+      "patterns": {
+        "es": [
+          "privacidad",
+          "nube",
+          "mis datos",
+          "nuestros datos",
+          "seguridad",
+          "confidencial"
+        ],
+        "en": [
+          "privacy",
+          "cloud",
+          "our data",
+          "my data",
+          "security"
+        ],
+        "pt": [
+          "privacidade",
+          "nuvem",
+          "nossos dados",
+          "seguranca"
+        ],
+        "fr": [
+          "confidentialite",
+          "cloud",
+          "nos donnees",
+          "securite"
+        ]
+      },
+      "answer": {
+        "es": "En palabras de TuIAlista: «Tus archivos no salen de tu computadora. La IA en la nube solo si tú la prendes.»",
+        "en": "In TuIAlista's words: \"Your files don't leave your computer. Cloud AI only if you turn it on.\"",
+        "pt": "Nas palavras do TuIAlista: \"Seus arquivos não saem do seu computador. A IA na nuvem só se você ativar.\"",
+        "fr": "Selon TuIAlista : « Vos fichiers ne quittent pas votre ordinateur. L'IA dans le cloud seulement si vous l'activez. »"
+      }
+    },
+    {
+      "id": "que_hace",
+      "patterns": {
+        "es": [
+          "que hace",
+          "como funciona",
+          "que incluye",
+          "agentes",
+          "para que sirve"
+        ],
+        "en": [
+          "what does it do",
+          "how does it work",
+          "what's included",
+          "agents"
+        ],
+        "pt": [
+          "o que faz",
+          "como funciona",
+          "agentes"
+        ],
+        "fr": [
+          "que fait",
+          "comment ca marche",
+          "comment fonctionne",
+          "agents"
+        ]
+      },
+      "answer": {
+        "es": "Son {agents_count} agentes que se instalan en la computadora; cada uno hace una tarea concreta del negocio: facturas del mes, contratos, Excel y otras.",
+        "en": "There are {agents_count} agents you install on your computer; each one does one concrete business task: monthly invoices, contracts, Excel and more.",
+        "pt": "São {agents_count} agentes instalados no computador; cada um faz uma tarefa concreta do negócio: notas do mês, contratos, Excel e outras.",
+        "fr": "Ce sont {agents_count} agents installés sur l'ordinateur ; chacun fait une tâche précise : factures du mois, contrats, Excel et d'autres."
+      }
+    },
+    {
+      "id": "requisitos",
+      "patterns": {
+        "es": [
+          "windows",
+          "mac",
+          "requisitos",
+          "instalar",
+          "instalacion",
+          "computadora"
+        ],
+        "en": [
+          "windows",
+          "mac",
+          "requirements",
+          "install"
+        ],
+        "pt": [
+          "windows",
+          "mac",
+          "requisitos",
+          "instalar"
+        ],
+        "fr": [
+          "windows",
+          "mac",
+          "configuration",
+          "installer"
+        ]
+      },
+      "answer": {
+        "es": "Es un programa para computadoras con Windows.",
+        "en": "It is software for Windows computers.",
+        "pt": "É um programa para computadores com Windows.",
+        "fr": "C'est un logiciel pour ordinateurs Windows."
+      }
+    },
+    {
+      "id": "ia",
+      "patterns": {
+        "es": [
+          "saber de ia",
+          "aprender ia",
+          "inteligencia artificial",
+          "complicado",
+          "dificil"
+        ],
+        "en": [
+          "know ai",
+          "learn ai",
+          "complicated",
+          "hard to use"
+        ],
+        "pt": [
+          "entender de ia",
+          "aprender ia",
+          "complicado",
+          "dificil"
+        ],
+        "fr": [
+          "connaitre l'ia",
+          "apprendre l'ia",
+          "complique",
+          "difficile"
+        ]
+      },
+      "answer": {
+        "es": "No hace falta aprender IA: cada agente está hecho para una tarea concreta.",
+        "en": "You don't need to learn AI: each agent is built for one concrete task.",
+        "pt": "Não é preciso aprender IA: cada agente foi feito para uma tarefa concreta.",
+        "fr": "Pas besoin d'apprendre l'IA : chaque agent est conçu pour une tâche précise."
+      }
+    },
+    {
+      "id": "herramienta",
+      "patterns": {
+        "es": [
+          "herramienta",
+          "gratis",
+          "gratuita"
+        ],
+        "en": [
+          "free tool",
+          "free"
+        ],
+        "pt": [
+          "ferramenta",
+          "gratis",
+          "gratuita"
+        ],
+        "fr": [
+          "outil",
+          "gratuit"
+        ]
+      },
+      "answer": {
+        "es": "La herramienta gratuita para ver quién le debe está aquí: {tool_url}",
+        "en": "The free tool to see who owes you is here: {tool_url}",
+        "pt": "A ferramenta gratuita para ver quem deve está aqui: {tool_url}",
+        "fr": "L'outil gratuit pour voir qui vous doit de l'argent est ici : {tool_url}"
+      }
+    }
+  ]
+}

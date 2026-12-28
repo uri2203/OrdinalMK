@@ -1,0 +1,145 @@
+# ═══════════════════════════════════════════════════════
+# OrdinalMK — Crecimiento (engine/growth). Ver estrategia/CRECIMIENTO.md
+#
+# REGLAS QUE EL MOTOR RESPETA SIEMPRE:
+#   - Nada se envía ni se publica solo: correos -> cola de borradores
+#     (reports/email_queue), páginas -> bandeja de revisión (_held), kits y
+#     textos de lanzamiento -> archivos .md que Edgar sube a mano.
+#   - Correo a personas solo con doble opt-in registrado y fuera de la lista
+#     de bajas (engine/growth/consent.py).
+#   - Cualquier valor que diga "EDGAR decide" cuenta como NO configurado: lo
+#     que dependa de él se detiene y lo dice (no se inventa).
+# ═══════════════════════════════════════════════════════
+
+defaults:
+  holdout_pct: 50            # Customer.io: 50 % de control en los empujones
+  max_emails_per_user_per_day: 1
+  comparison_max_fact_age_days: 180
+
+projects:
+
+  tuialista:
+    activation_event: recipe_run          # "activado" = corrió su primera receta
+    north_star: paying_licenses           # licencias de pago activas
+    lifecycle:
+      enabled: false                      # interruptor del dueño (solo encola)
+      local_state_ok: false               # true solo para probar en tu PC sin Supabase
+    links:
+      unsubscribe: "EDGAR decide"         # URL de baja de un clic (obligatoria)
+      confirm_optin: "EDGAR decide"       # URL que confirma el doble opt-in (?token=)
+      portal: "EDGAR decide"              # portal del cliente (pagar / cancelar)
+      first_recipe: "EDGAR decide"        # guía "corre tu primera receta"
+      pricing: "https://tuialista.com/catalogo/"
+      free_tool: "https://tuialista.com/herramientas/quien-te-debe/"
+    review_links:                         # perfiles en directorios (cuando existan)
+      g2: "EDGAR decide"
+      capterra: "EDGAR decide"
+    referral:
+      enabled: false
+      landing_url: "https://tuialista.com/"
+      qualifying_event: paid              # el referido cuenta cuando PAGA
+      min_days_paid: 14                   # y sigue activo 14 días (antifraude)
+      max_rewards_per_referrer: "EDGAR decide"
+      reward:
+        referrer: "EDGAR decide"          # p. ej. "1 mes gratis de un agente"
+        referred: "EDGAR decide"
+      reward_text:                        # cómo se lo decimos a la gente, por idioma
+        es: "EDGAR decide"
+        en: "EDGAR decide"
+        pt: "EDGAR decide"
+        fr: "EDGAR decide"
+        de: "EDGAR decide"
+        it: "EDGAR decide"
+    affiliate:                            # programa que YA existe (panel de afiliados)
+      name: "Programa de afiliados TuIAlista"
+      commission_pct: 30
+      recurring: true
+      cookie_days: "EDGAR decide"
+      payout: "EDGAR decide"              # cuándo y cómo se paga
+      apply_url: "EDGAR decide"
+    launch:
+      date: "EDGAR decide"                # día de lanzamiento mundial (AAAA-MM-DD)
+
+  lastmile:
+    activation_event: shipment_created    # "activada" = su primer envío
+    north_star: weekly_shipping_companies # empresas con >=1 envío en la semana
+    lifecycle:
+      enabled: false
+      local_state_ok: false
+    links:
+      unsubscribe: "EDGAR decide"
+      confirm_optin: "EDGAR decide"
+      app: "https://lastmile-platform.onrender.com/"
+      help_company: "EDGAR decide"        # guía: crear tu empresa
+      help_driver: "EDGAR decide"         # guía: dar de alta un repartidor
+      help_shipment: "EDGAR decide"       # guía: crear tu primer envío
+      help_tracking: "EDGAR decide"       # guía: página de rastreo para tus clientes
+      help_cfdi: "EDGAR decide"           # guía: facturación CFDI 4.0 / Carta Porte
+    review_links:
+      g2: "EDGAR decide"
+      capterra: "EDGAR decide"
+    referral:
+      enabled: false
+      landing_url: "https://lastmile-platform.onrender.com/"
+      qualifying_event: paid
+      min_days_paid: 30
+      max_rewards_per_referrer: "EDGAR decide"
+      reward:
+        referrer: "EDGAR decide"
+        referred: "EDGAR decide"
+      reward_text:
+        es: "EDGAR decide"
+        en: "EDGAR decide"
+        pt: "EDGAR decide"
+    affiliate:                            # aún no existe: términos por decidir
+      name: "Programa de socios Last-Mile"
+      commission_pct: "EDGAR decide"
+      recurring: "EDGAR decide"
+      cookie_days: "EDGAR decide"
+      payout: "EDGAR decide"
+      apply_url: "EDGAR decide"
+    launch:
+      pilot: "2027-01-14"
+      mx: "2027-02-09"
+      world: "2027-03-09"
+
+  yayika:
+    activation_event: cycle_logged        # "activada" = registró su ciclo
+    north_star: active_members            # membresías activas
+    lifecycle:
+      enabled: false
+      local_state_ok: false
+    links:
+      unsubscribe: "EDGAR decide"
+      confirm_optin: "EDGAR decide"
+      app: "EDGAR decide"                 # dónde registra su ciclo / ve su plan
+      calculator: "https://yayika.com/calculadora-fase.html"
+      founders: "https://yayika.com/fundadoras.html"
+      plans: "https://yayika.com/"
+    review_links: {}                      # tiendas de apps ~15 mar 2027
+    referral:
+      enabled: false
+      landing_url: "https://yayika.com/"
+      qualifying_event: paid
+      min_days_paid: 14
+      max_rewards_per_referrer: "EDGAR decide"
+      reward:
+        referrer: "EDGAR decide"
+        referred: "EDGAR decide"
+      reward_text:
+        es: "EDGAR decide"
+        en: "EDGAR decide"
+        pt: "EDGAR decide"
+        fr: "EDGAR decide"
+        de: "EDGAR decide"
+    affiliate:                            # "Gana con Yayika"
+      name: "Gana con Yayika"
+      commission_pct: "EDGAR decide"
+      recurring: "EDGAR decide"
+      cookie_days: "EDGAR decide"
+      payout: "EDGAR decide"
+      apply_url: "EDGAR decide"           # formulario de solicitud (única vía de entrada)
+    launch:
+      web_wave1: "2027-02-01"             # MX, US, CA, CH, AU
+      web_wave2: "2027-03-01"             # UE, GB, CO, CL, PE
+      app_stores: "2027-03-15"            # aproximada

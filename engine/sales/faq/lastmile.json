@@ -1,0 +1,203 @@
+{
+  "project": "lastmile",
+  "_nota": "Respuestas para borradores (Edgar aprueba antes de enviar). Solo datos que el producto ya afirma en projects.yaml o que dio Edgar (fecha del piloto). Patrones sin acentos y en minúsculas.",
+  "entries": [
+    {
+      "id": "precio",
+      "patterns": {
+        "es": [
+          "precio",
+          "cuanto cuesta",
+          "costo",
+          "planes",
+          "plan",
+          "tarifa",
+          "mensualidad"
+        ],
+        "en": [
+          "price",
+          "pricing",
+          "how much",
+          "cost",
+          "plans"
+        ],
+        "pt": [
+          "preco",
+          "quanto custa",
+          "planos",
+          "valor",
+          "custo"
+        ]
+      },
+      "answer": {
+        "es": "Es una mensualidad fija, sin comisión por envío: {plans}.",
+        "en": "It is a flat monthly fee with no per-delivery commission. Plans are listed here: {pilot_url}",
+        "pt": "É uma mensalidade fixa, sem comissão por entrega. Os planos estão aqui: {pilot_url}"
+      }
+    },
+    {
+      "id": "piloto",
+      "patterns": {
+        "es": [
+          "piloto",
+          "configuracion",
+          "gratis",
+          "cuando empieza",
+          "cuando inicia"
+        ],
+        "en": [
+          "pilot",
+          "setup",
+          "free",
+          "when does it start"
+        ],
+        "pt": [
+          "piloto",
+          "configuracao",
+          "gratis",
+          "quando comeca"
+        ]
+      },
+      "answer": {
+        "es": "El programa piloto inicia el {pilot_start} y la configuración es gratis.",
+        "en": "The pilot program starts {pilot_start} and setup is free.",
+        "pt": "O programa piloto começa em {pilot_start} e a configuração é gratuita."
+      }
+    },
+    {
+      "id": "comision",
+      "patterns": {
+        "es": [
+          "comision",
+          "por envio",
+          "por entrega"
+        ],
+        "en": [
+          "commission",
+          "per delivery",
+          "per-delivery"
+        ],
+        "pt": [
+          "comissao",
+          "por entrega"
+        ]
+      },
+      "answer": {
+        "es": "No cobramos comisión por envío; solo la mensualidad fija del plan.",
+        "en": "There is no per-delivery commission, only the plan's flat monthly fee.",
+        "pt": "Não há comissão por entrega, só a mensalidade fixa do plano."
+      }
+    },
+    {
+      "id": "marca",
+      "patterns": {
+        "es": [
+          "marca",
+          "logo",
+          "marca blanca",
+          "mi nombre"
+        ],
+        "en": [
+          "brand",
+          "white label",
+          "white-label",
+          "logo"
+        ],
+        "pt": [
+          "marca",
+          "logo",
+          "marca branca"
+        ]
+      },
+      "answer": {
+        "es": "Sus clientes ven el nombre de su empresa, no el de un intermediario.",
+        "en": "Your customers see your company's name, not a middleman's.",
+        "pt": "Seus clientes veem o nome da sua empresa, não o de um intermediário."
+      }
+    },
+    {
+      "id": "rastreo",
+      "patterns": {
+        "es": [
+          "rastreo",
+          "rastrear",
+          "tiempo real",
+          "rutas",
+          "repartidores"
+        ],
+        "en": [
+          "tracking",
+          "real time",
+          "real-time",
+          "routes",
+          "drivers"
+        ],
+        "pt": [
+          "rastreamento",
+          "tempo real",
+          "rotas",
+          "entregadores"
+        ]
+      },
+      "answer": {
+        "es": "Incluye rutas para sus repartidores y rastreo en tiempo real para que sus clientes sepan dónde va su entrega.",
+        "en": "It includes routing for your drivers and real-time tracking so customers know where their delivery is.",
+        "pt": "Inclui rotas para os entregadores e rastreamento em tempo real para os clientes saberem onde está a entrega."
+      }
+    },
+    {
+      "id": "facturacion",
+      "patterns": {
+        "es": [
+          "factura",
+          "cfdi",
+          "carta porte",
+          "sat"
+        ]
+      },
+      "answer": {
+        "es": "Factura CFDI 4.0 con Carta Porte."
+      }
+    },
+    {
+      "id": "cobros",
+      "patterns": {
+        "es": [
+          "cobro",
+          "cobrar",
+          "oxxo",
+          "spei",
+          "pagos"
+        ]
+      },
+      "answer": {
+        "es": "Los cobros pueden hacerse por OXXO y SPEI."
+      }
+    },
+    {
+      "id": "api",
+      "patterns": {
+        "es": [
+          "api",
+          "integracion",
+          "integrar"
+        ],
+        "en": [
+          "api",
+          "integration",
+          "integrate"
+        ],
+        "pt": [
+          "api",
+          "integracao",
+          "integrar"
+        ]
+      },
+      "answer": {
+        "es": "El plan Enterprise incluye API completa.",
+        "en": "The Enterprise plan includes full API access.",
+        "pt": "O plano Enterprise inclui API completa."
+      }
+    }
+  ]
+}

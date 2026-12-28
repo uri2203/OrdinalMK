@@ -56,3 +56,6 @@ reports/syndication_queue/
 reports/local_queue/
 reports/alerts/
 config/custom_projects.json
+
+# Crecimiento (engine/growth): estado local de pruebas y reportes semanales
+reports/growth/

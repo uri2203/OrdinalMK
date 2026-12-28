@@ -508,7 +508,7 @@ if __name__ == "__main__":
         assert not tr['review'] and all(any('as_of' in x for x in b['reasons']) for b in tr['blocked'])
         # Yayika: MyFlo (nov 2026) en sus 5 idiomas
         ya = {'name': 'Yayika', 'domain': 'yayika.com', 'languages': ['es', 'en', 'pt', 'fr', 'de'],
-              'products': [{'price': 99}, {'price': 199}, {'price': 349}]}
+              'products': [{'price': 179}, {'price': 349}, {'price': 549}]}
         yr = generate('yayika', ya, gcfg=g, today=today, write=False, content_root=cr, out_root=pub)
         assert len(yr['review']) == 10 and not yr['blocked'], yr
         # idioma sin textos -> bloqueada con motivo (no se traduce al vuelo)

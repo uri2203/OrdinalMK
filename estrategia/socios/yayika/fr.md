@@ -3,7 +3,7 @@
 > **BROUILLON : conditions encore à confirmer (commission_pct, recurring, cookie_days, payout, apply_url). Ne pas publier en l'état.**
 
 ## Ce que c'est
-Yayika : l'appli pour les femmes qui travaillent ou ont une entreprise : planifier sa semaine selon la phase de son cycle, gérer son argent et se préparer à négocier. Abonnements à 99, 199 et 349 MXN par mois. Les données de cycle appartiennent à chaque utilisatrice.
+Yayika : l'appli pour les femmes qui travaillent ou ont une entreprise : planifier sa semaine selon la phase de son cycle, gérer son argent et se préparer à négocier. Abonnements à 179, 349 et 549 MXN par mois. Les données de cycle appartiennent à chaque utilisatrice.
 
 ## À qui s'adresse ce programme
 Créatrices de contenu et réseaux de femmes qui parlent de cycle, de productivité, d'argent ou de négociation. Sur candidature uniquement.

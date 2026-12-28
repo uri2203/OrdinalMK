@@ -4,9 +4,9 @@
 
 **Tagline** (54/60): Plan your work week around your cycle, money and voice
 
-**Descripción** (225/260):
+**Descripción** (226/260):
 
-Yayika is the app for women who work or run a business: plan your week around your cycle phase, get your money in order and get ready to negotiate, with a community. Your cycle data is yours. In 5 languages, from MX$99/month.
+Yayika is the app for women who work or run a business: plan your week around your cycle phase, get your money in order and get ready to negotiate, with a community. Your cycle data is yours. In 5 languages, from MX$179/month.
 
 **Temas:** Productivity, Health & Fitness, Personal Finance, Wellness
 
@@ -18,7 +18,7 @@ Most planners assume every day of the month has the same energy. Yayika helps wo
 
 - Your cycle data is yours.
 - In Spanish, English, Portuguese, French and German.
-- Memberships from MX$99/month. There's a free phase calculator on the site.
+- Memberships from MX$179/month. There's a free phase calculator on the site.
 
 I'd really value honest feedback on what helps and what doesn't.
 

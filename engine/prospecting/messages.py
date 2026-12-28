@@ -81,6 +81,8 @@ def render(prospect: dict, offer: dict) -> dict:
         pitch = f'{pitch} {cta_url}'
     subject = t['subject'].format(company=company, hook=o['hook'])[:90]
     opener = t['opener'].format(company=company, source=source, pitch=pitch)
+    if lang == 'pt':   # contração: "em o site" -> "no site"
+        opener = opener.replace(' em o ', ' no ').replace(' em a ', ' na ')
     bad = banned_phrases(subject + ' ' + opener)
     if bad:
         return {'ok': False, 'reasons': [f'frase prohibida en el texto: {b}' for b in bad]}
@@ -111,4 +113,6 @@ if __name__ == "__main__":
                       {'es': {'hook': 'h', 'pitch': 'Vea {cta_url}'}})['ok'], 'placeholder sin url'
     assert not render({'name': 'X', 'country': 'MX'},
                       {'es': {'hook': 'h', 'pitch': 'p', 'cta_url': 'http://x.mx'}})['ok'], 'solo https'
+    pt = render({'name': 'Escritorio', 'country': 'BR'}, {'pt': {'hook': 'h', 'pitch': 'P.'}})
+    assert pt['ok'] and 'no site de vocês' in pt['opener'] and ' em o ' not in pt['opener'], pt
     print('OK: apertura honesta por idioma, dice de dónde salió el dato, bloquea promesas falsas')

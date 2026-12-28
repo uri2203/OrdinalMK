@@ -166,6 +166,15 @@ class MultiProjectOrchestrator:
         print(f"    SEO avanzado (programático, indexación, SERP, backlinks, local)...")
         result['tasks']['advanced'] = self._advanced_seo(project_id, config, languages)
 
+        # ── growth/crecimiento (engine/growth): nada envía ni publica ──
+        # lifecycle solo con config/growth.yaml -> lifecycle.enabled: true (encola).
+        try:
+            from engine.growth.runner import run_growth
+            result['tasks']['growth'] = run_growth(project_id, config)
+        except Exception as e:
+            result['tasks']['growth'] = {'error': str(e)}
+        # ── fin growth ──
+
         result['completed_at'] = datetime.now().isoformat()
         result['status'] = 'completed'
 

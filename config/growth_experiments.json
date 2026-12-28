@@ -1,0 +1,60 @@
+{
+  "experiments": [
+    {
+      "id": "tuialista-empujon-d3",
+      "project": "tuialista",
+      "hypothesis": "El correo del día 3 a quien no ha corrido su primera receta sube la activación en los 7 días siguientes.",
+      "metric": "recipe_run",
+      "journey": "trial",
+      "step": "activation_nudge",
+      "window_days": 7,
+      "holdout_pct": 50,
+      "status": "planeado",
+      "start": null,
+      "end": null,
+      "result": null,
+      "source": "Customer.io, activation playbook: empujón a los 3 días con 50 % de control"
+    },
+    {
+      "id": "lastmile-empujon-primer-envio",
+      "project": "lastmile",
+      "hypothesis": "El correo del día 3 a empresas sin envíos sube la proporción que crea su primer envío en 7 días.",
+      "metric": "shipment_created",
+      "journey": "pilot",
+      "step": "first_shipment",
+      "window_days": 7,
+      "holdout_pct": 50,
+      "status": "planeado",
+      "start": null,
+      "end": null,
+      "result": null
+    },
+    {
+      "id": "yayika-empujon-registrar-ciclo",
+      "project": "yayika",
+      "hypothesis": "El correo del día 2 a fundadoras que no han registrado su ciclo sube el registro en 7 días.",
+      "metric": "cycle_logged",
+      "journey": "founders",
+      "step": "log_cycle",
+      "window_days": 7,
+      "holdout_pct": 50,
+      "status": "planeado",
+      "start": null,
+      "end": null,
+      "result": null
+    },
+    {
+      "id": "tuialista-referidos-doble-lado",
+      "project": "tuialista",
+      "hypothesis": "Un programa de referidos de doble lado hace que una parte creciente de las altas llegue con código de referido.",
+      "metric": "altas_con_referido / altas_semana",
+      "holdout_pct": null,
+      "status": "planeado",
+      "start": null,
+      "end": null,
+      "result": null,
+      "note": "Sin grupo de control (antes/después): evidencia débil. Referencia: Dropbox, 35 % de altas diarias por referidos en 15 meses.",
+      "source": "https://referralrock.com/blog/dropbox-referral-program/"
+    }
+  ]
+}

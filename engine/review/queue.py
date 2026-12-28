@@ -72,6 +72,19 @@ def approve(project_id: str, slug: str, config: dict,
         return {'approved': slug, 'kind': 'programmatic', 'published': res['slug'],
                 'html': res['html_path'], 'url': res['url'], 'reviewed_by': reviewer}
 
+    # ── growth/crecimiento: páginas de comparación ("alternativa a X") ──
+    if article.get('kind') == 'comparison':
+        from engine.growth import comparisons
+        page = article.get('page') or {}
+        if not page.get('slug') or not page.get('language'):
+            return {'error': f'registro de comparación incompleto: {slug}'}
+        res = comparisons.publish_page(project_id, config, page,
+                                       out_root=published_root or comparisons.PUBLISHED_ROOT)
+        f.unlink()
+        return {'approved': slug, 'kind': 'comparison', 'published': res['slug'],
+                'html': res['html_path'], 'url': res['url'], 'reviewed_by': reviewer}
+    # ── fin growth ──
+
     article.pop('gate', None)
     article['reviewed_by'] = reviewer
     article['reviewed_at'] = datetime.now(timezone.utc).isoformat()

@@ -62,17 +62,42 @@ def render(config: dict, stage: str, lang: str) -> dict:
             'body': body.format(brand=brand, cta=cta)}
 
 
+def enqueue(to: str, subject: str, body: str, from_addr: str,
+            queue_dir: Path = QUEUE_DIR, meta: dict = None) -> dict:
+    """Encola un correo como BORRADOR (no lo envía). Lo usan el modo sin key y
+    todo engine/growth (ciclo de vida, opt-in, referidos), que nunca envía solo.
+    `meta` = de dónde sale (proyecto, journey, paso, usuario, idioma)."""
+    queue_dir.mkdir(parents=True, exist_ok=True)
+    rec = {'to': to, 'from': from_addr, 'subject': subject, 'body': body,
+           'status': 'draft', 'queued_at': datetime.now(timezone.utc).isoformat()}
+    if meta:
+        rec['meta'] = meta
+    with open(queue_dir / 'queue.jsonl', 'a', encoding='utf-8') as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return {'sent': False, 'queued': True}
+
+
+def load_queue(queue_dir: Path = QUEUE_DIR) -> list:
+    f = queue_dir / 'queue.jsonl'
+    if not f.exists():
+        return []
+    out = []
+    for line in f.read_text(encoding='utf-8').splitlines():
+        try:
+            out.append(json.loads(line))
+        except Exception:
+            continue
+    return out
+
+
 def send(to: str, subject: str, body: str, from_addr: str,
-         queue_dir: Path = QUEUE_DIR) -> dict:
-    """Envía por Resend si hay key; si no, encola a archivo (dry-run)."""
+         queue_dir: Path = QUEUE_DIR, queue_only: bool = False, meta: dict = None) -> dict:
+    """Envía por Resend si hay key; si no (o con queue_only), encola a archivo."""
     key = _resend_key()
-    if not key:
-        queue_dir.mkdir(parents=True, exist_ok=True)
-        rec = {'to': to, 'from': from_addr, 'subject': subject, 'body': body,
-               'queued_at': datetime.now(timezone.utc).isoformat()}
-        with open(queue_dir / 'queue.jsonl', 'a', encoding='utf-8') as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        return {'sent': False, 'queued': True, 'reason': 'sin RESEND_API_KEY'}
+    if queue_only or not key:
+        res = enqueue(to, subject, body, from_addr, queue_dir=queue_dir, meta=meta)
+        res['reason'] = 'queue_only' if queue_only else 'sin RESEND_API_KEY'
+        return res
     try:
         import requests
         resp = requests.post(
@@ -106,26 +131,36 @@ def due_stages(subscribed_at: datetime, sequences: dict, sent: list,
 
 
 def run_sequences(project_id: str, config: dict, subscribers: list,
-                  now: datetime = None, queue_dir: Path = QUEUE_DIR) -> dict:
-    """Procesa la secuencia de email para una lista de suscriptores."""
+                  now: datetime = None, queue_dir: Path = QUEUE_DIR,
+                  can_email=None, queue_only: bool = False) -> dict:
+    """Procesa la secuencia de email para una lista de suscriptores.
+
+    `can_email(email) -> {'ok': bool, 'reasons': [...]}` (p. ej.
+    engine.growth.consent.can_email) se consulta antes de cada suscriptor: sin
+    consentimiento o en la lista de bajas, no se le encola nada.
+    `queue_only=True` nunca envía (solo borradores), aunque haya RESEND_API_KEY."""
     sequences = (config.get('email') or {}).get('sequences', {}) or {}
     from_addr = (config.get('email') or {}).get('from') or f"no-reply@{config.get('domain','')}"
-    sent_count = queued_count = 0
+    sent_count = queued_count = blocked = 0
     for sub in subscribers:
+        if can_email is not None and not can_email(sub.get('email', '')).get('ok'):
+            blocked += 1
+            continue
         lang = sub.get('language', 'es')
         sa = sub['subscribed_at']
         if isinstance(sa, str):
             sa = datetime.fromisoformat(sa)
         for stage in due_stages(sa, sequences, sub.get('sent', []), now=now):
             msg = render(config, stage, lang)
-            res = send(sub['email'], msg['subject'], msg['body'], from_addr, queue_dir=queue_dir)
+            res = send(sub['email'], msg['subject'], msg['body'], from_addr, queue_dir=queue_dir,
+                       queue_only=queue_only, meta={'project': project_id, 'stage': stage})
             sub.setdefault('sent', []).append(stage)
             if res.get('sent'):
                 sent_count += 1
             elif res.get('queued'):
                 queued_count += 1
     return {'project': project_id, 'sent': sent_count, 'queued': queued_count,
-            'subscribers': len(subscribers)}
+            'blocked': blocked, 'subscribers': len(subscribers)}
 
 
 if __name__ == "__main__":
@@ -163,6 +198,18 @@ if __name__ == "__main__":
         # segunda corrida no reenvía (ya enviadas)
         out2 = run_sequences('tuialista', cfg, subs, now=now, queue_dir=tmp)
         assert out2['queued'] == 0, 'no debe reenviar etapas ya enviadas'
-        print('OK: secuencias por tiempo + fallback a cola + no reenvía')
+        # queue_only: aunque haya key, solo borradores; can_email bloquea sin consentimiento
+        os.environ['RESEND_API_KEY'] = 'falsa-no-se-usa'
+        try:
+            subs2 = [{'email': 'b@x.com', 'language': 'es', 'subscribed_at': now - timedelta(hours=1)},
+                     {'email': 'sin-consent@x.com', 'language': 'es', 'subscribed_at': now}]
+            out3 = run_sequences('tuialista', cfg, subs2, now=now, queue_dir=tmp, queue_only=True,
+                                 can_email=lambda e: {'ok': e == 'b@x.com'})
+            assert out3['queued'] == 1 and out3['sent'] == 0 and out3['blocked'] == 1, out3
+        finally:
+            os.environ.pop('RESEND_API_KEY', None)
+        q = load_queue(tmp)
+        assert q[-1]['status'] == 'draft' and q[-1]['meta']['stage'] == 'welcome'
+        print('OK: secuencias por tiempo + fallback a cola + no reenvía + queue_only + consentimiento')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

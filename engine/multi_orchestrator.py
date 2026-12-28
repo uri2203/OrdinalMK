@@ -175,16 +175,24 @@ class MultiProjectOrchestrator:
         """Cablea los módulos SEO avanzados. Cada bloque es tolerante a fallos."""
         out = {}
         prog_urls = []
-        # 1) SEO programático (páginas a escala)
+        # 1) SEO programático (páginas a escala). Solo se arman las que tienen
+        #    datos únicos suficientes, y van a REVISIÓN humana: aquí no se
+        #    publica nada nuevo. A indexación solo van las ya aprobadas.
         try:
             from engine.seo.programmatic import generate as prog_gen
             r = prog_gen(project_id, config, langs=languages,
                          max_pages=(config.get('programmatic', {}) or {}).get('max_pages'))
-            out['programmatic'] = {'generated': r.get('generated', 0)}
+            out['programmatic'] = {'generated': r.get('generated', 0),
+                                   'published': r.get('published', 0),
+                                   'en_revision': r.get('queued', 0),
+                                   'sin_datos_unicos': len(r.get('skipped', []))}
             prog_urls = [p['url'] for p in r.get('pages', [])]
+            if r.get('queued'):
+                print(f"    Programáticas: {r['queued']} nuevas en revisión "
+                      f"(python scripts/review.py list {project_id})")
         except Exception as e:
             out['programmatic'] = {'error': str(e)}
-        # 2) Indexación (empuja las URLs nuevas)
+        # 2) Indexación (empuja las URLs ya aprobadas)
         try:
             from engine.seo.indexing import submit as idx_submit
             r = idx_submit(project_id, prog_urls, config)

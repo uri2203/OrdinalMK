@@ -6,7 +6,9 @@ resto del correo (firma, domicilio, aviso de privacidad, enlace de baja) vive
 en la plantilla de la campaña de Instantly, igual para todos, para que nunca
 falte. Ver PROSPECCION.md → "Plantilla de campaña".
 
-La oferta sale de projects.yaml → prospecting.offer.<idioma> (pitch + cta_url).
+La oferta sale de projects.yaml → prospecting.offer.<idioma> (hook + pitch +
+cta_url opcional). Si el pitch trae `{cta_url}`, ahí se pone el enlace; si no lo
+trae, el enlace va al final de la apertura. Solo se aceptan enlaces https.
 Si un país no tiene oferta configurada en su idioma, NO se contacta: no se
 inventa qué venderle.
 
@@ -67,8 +69,18 @@ def render(prospect: dict, offer: dict) -> dict:
     t = TEMPLATES[lang]
     company = (prospect.get('name') or '').strip().title()[:60] or t['source_web']
     source = _source_label(prospect.get('provenance'), t)
+    cta_url = (o.get('cta_url') or '').strip()
+    if cta_url and not cta_url.startswith('https://'):
+        return {'ok': False, 'reasons': [f'cta_url debe ser https: {cta_url}']}
+    pitch = o['pitch']
+    if '{cta_url}' in pitch:
+        if not cta_url:
+            return {'ok': False, 'reasons': ['el pitch pide {cta_url} pero falta offer.cta_url']}
+        pitch = pitch.replace('{cta_url}', cta_url)
+    elif cta_url:
+        pitch = f'{pitch} {cta_url}'
     subject = t['subject'].format(company=company, hook=o['hook'])[:90]
-    opener = t['opener'].format(company=company, source=source, pitch=o['pitch'])
+    opener = t['opener'].format(company=company, source=source, pitch=pitch)
     bad = banned_phrases(subject + ' ' + opener)
     if bad:
         return {'ok': False, 'reasons': [f'frase prohibida en el texto: {b}' for b in bad]}
@@ -87,4 +99,16 @@ if __name__ == "__main__":
     bad = render({'name': 'X', 'country': 'MX'},
                  {'es': {'hook': 'h', 'pitch': 'Tus datos nunca salen de tu equipo.'}})
     assert not bad['ok']
+    tool = 'https://tuialista.com/herramientas/quien-te-debe/'
+    with_link = render({'name': 'X', 'country': 'MX'},
+                       {'es': {'hook': 'h', 'cta_url': tool,
+                               'pitch': 'Le comparto una herramienta gratuita: {cta_url} — y más.'}})
+    assert with_link['ok'] and tool + ' — y más.' in with_link['opener'], with_link
+    appended = render({'name': 'X', 'country': 'MX'},
+                      {'es': {'hook': 'h', 'pitch': 'Pruébela.', 'cta_url': tool}})
+    assert appended['ok'] and appended['opener'].endswith('Pruébela. ' + tool)
+    assert not render({'name': 'X', 'country': 'MX'},
+                      {'es': {'hook': 'h', 'pitch': 'Vea {cta_url}'}})['ok'], 'placeholder sin url'
+    assert not render({'name': 'X', 'country': 'MX'},
+                      {'es': {'hook': 'h', 'pitch': 'p', 'cta_url': 'http://x.mx'}})['ok'], 'solo https'
     print('OK: apertura honesta por idioma, dice de dónde salió el dato, bloquea promesas falsas')

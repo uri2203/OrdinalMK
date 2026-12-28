@@ -51,7 +51,10 @@ def preflight(config: dict, dry_run: bool = False, today: date = None) -> dict:
     icp = icp_mod.get_icp(config)
     sender = icp['sender']
     problems = []
-    if not icp['send_enabled']:
+    if icp.get('b2c'):
+        problems.append('proyecto B2C (prospecting.b2c: true): no se escribe en frío a '
+                        'particulares; solo alianzas, a mano')
+    elif not icp['send_enabled']:
         problems.append('envío apagado (prospecting.send_enabled: false)')
     prov = icp['provider']
     if prov in FORBIDDEN_PROVIDERS:
@@ -232,6 +235,11 @@ if __name__ == "__main__":
         print('dry-run: 1 listo, 2 omitidos con razón')
         blocked = send_to_approved('demo', cfg, base=base, dry_run=False)
         assert blocked.get('error') == 'envío bloqueado'
+        # candado B2C: aunque la cuenta esté completa y send_enabled en true, no sale
+        b2c = dict(good)
+        b2c['prospecting'] = dict(good['prospecting'], b2c=True)
+        pf3 = preflight(b2c, dry_run=True, today=date(2027, 3, 1))
+        assert not pf3['ok'] and 'B2C' in ' '.join(pf3['problems']), pf3
         print('OK: preflight blindado + filtros por lead + nada sale sin cuenta completa')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

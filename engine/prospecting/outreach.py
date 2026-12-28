@@ -97,6 +97,27 @@ def preflight(config: dict, dry_run: bool = False, today: date = None) -> dict:
             'countries': wanted}
 
 
+def _first_touch(project_id: str, config: dict, p: dict, icp: dict) -> dict:
+    """Primer toque de la secuencia de ventas (engine/sales), con sus reglas
+    (< 80 palabras, 1 CTA). Mismo formato que messages.render."""
+    from engine.sales import common as _c, sequences as _seq
+    lang = messages.language_for(p.get('country'))
+    try:
+        offer = _seq.sequence_offer(project_id, config, lang,
+                                    _c.product_facts(project_id, config, lang))
+    except _c.MissingFact as e:
+        return {'ok': False, 'reasons': [f'secuencia: falta el dato {e}']}
+    if not offer:
+        return {'ok': False, 'reasons': [f'secuencia: {project_id} no tiene textos en '
+                                         f'"{lang or "?"}" (engine/sales/playbooks.py)']}
+    msg = messages.render(p, offer)
+    if msg.get('ok'):
+        bad = _c.lint(msg['opener'], _seq.FIRST_EMAIL_MAX_WORDS)
+        if bad:
+            return {'ok': False, 'reasons': [f'secuencia: {b}' for b in bad]}
+    return msg
+
+
 def send_to_approved(project_id: str, config: dict, base: Path = None,
                      dry_run: bool = None, today: date = None, **_ignored) -> dict:
     """Mete a Instantly los prospectos APROBADOS que pasan todos los filtros."""
@@ -112,6 +133,16 @@ def send_to_approved(project_id: str, config: dict, base: Path = None,
     if st.get('paused'):
         return {'project': project_id, 'error': f"prospección en pausa: {st.get('reason')}"}
 
+    # ── ventas (engine/sales): con prospecting.sequence.use_for_leads: true el
+    # primer toque sale de la secuencia y los leads nuevos solo entran mar/mié.
+    use_seq = bool(((config.get('prospecting') or {}).get('sequence') or {}).get('use_for_leads'))
+    if use_seq and not dry_run:
+        from engine.sales import sequences as _seq
+        if not _seq.should_start_new_leads_today(config, today):
+            return {'project': project_id, 'skipped': 'la secuencia arranca leads nuevos solo '
+                                                      'en días preferidos (mar/mié)'}
+    # ── fin ventas
+
     approved = store.by_status(project_id, 'aprobado', **kwargs)
     cap = pf['cap'] if pf['cap'] else (5 if dry_run else 0)
     plan, skipped, by_campaign = [], [], {}
@@ -126,7 +157,7 @@ def send_to_approved(project_id: str, config: dict, base: Path = None,
         if c['country'] and c['country'] not in pf['countries']:
             why.append(f"{c['country']} no está en prospecting.countries")
         why += c['reasons']
-        msg = messages.render(p, icp['offer'])
+        msg = _first_touch(project_id, config, p, icp) if use_seq else messages.render(p, icp['offer'])
         why += msg.get('reasons', [])
         if not why and not dry_run:
             v = verify.verify(email)

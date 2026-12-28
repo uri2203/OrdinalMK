@@ -80,4 +80,6 @@ python scripts/prospect.py health tuialista      # trae bajas/rebotes y frena si
 python scripts/test_prospecting.py               # pruebas offline
 ```
 
+Secuencias de varios toques, respuestas, puntajes y embudo: ver [docs/VENTAS.md](docs/VENTAS.md).
+
 Esto es información general basada en las fuentes citadas en el código, no una opinión legal.

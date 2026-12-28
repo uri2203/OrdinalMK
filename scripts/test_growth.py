@@ -207,11 +207,11 @@ def t_docs_up_to_date():
     for pid in ('tuialista', 'lastmile', 'yayika'):
         files = launch.build(pid, PROJECTS[pid], growth_config(pid, PROJECTS[pid]))
         for name, md in files.items():
-            f = ROOT / 'docs' / 'lanzamiento' / pid / name
+            f = ROOT / 'estrategia' / 'lanzamiento' / pid / name
             assert f.exists() and f.read_text(encoding='utf-8') == md, f'regenera: python scripts/growth.py docs ({f})'
         for lang in PROJECTS[pid]['languages']:
             kit = partners.partner_kit(pid, lang, PROJECTS[pid], growth_config(pid, PROJECTS[pid]))
-            f = ROOT / 'docs' / 'socios' / pid / f'{lang}.md'
+            f = ROOT / 'estrategia' / 'socios' / pid / f'{lang}.md'
             assert f.exists() and f.read_text(encoding='utf-8') == kit['markdown'], f'regenera: {f}'
 
 
@@ -230,7 +230,7 @@ for name, fn in [('consentimiento obligatorio', t_consent_required),
                  ('comparación sin fuente bloqueada', t_comparison_needs_source),
                  ('textos de lanzamiento dentro de límites', t_launch_limits),
                  ('lifecycle y referidos apagados por defecto', t_lifecycle_off_by_default),
-                 ('docs/lanzamiento y docs/socios al día', t_docs_up_to_date),
+                 ('estrategia/lanzamiento y estrategia/socios al día', t_docs_up_to_date),
                  ('referidos nunca escriben a la persona invitada', t_no_referral_email_to_invitees)]:
     check(name, fn)
 

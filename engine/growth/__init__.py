@@ -8,5 +8,5 @@ comparación con fuentes, kits de lanzamiento y registro de experimentos con
 North Star semanal.
 
 Regla de toda la carpeta: NADA se envía ni se publica solo. Ver
-docs/CRECIMIENTO.md.
+estrategia/CRECIMIENTO.md.
 """

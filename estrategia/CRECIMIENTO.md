@@ -26,7 +26,7 @@ python scripts/growth.py status
 | Referidos | `referral.py` | Código y enlace por cliente, bitácora de referidos, recompensas de doble lado calculadas (no aplicadas), textos para compartir y avisos. | Si `referral.enabled: true`. Las recompensas las aplicas tú. |
 | Socios / afiliados | `partners.py` | Segmentos por proyecto, cola de primeros contactos B2B (con todas las puertas de la prospección) y kit del programa por idioma. | No. Tú corres la cola y revisas. |
 | Comparaciones | `comparisons.py` | Páginas "alternativa a X" y "{marca} vs X" solo con datos con fuente y fecha. | Se generan a diario **a revisión**; tú apruebas. |
-| Lanzamiento | `launch.py` | Product Hunt, directorios, fichas de tiendas (Yayika) y checklist con fechas. | No. Genera `docs/lanzamiento/`. |
+| Lanzamiento | `launch.py` | Product Hunt, directorios, fichas de tiendas (Yayika) y checklist con fechas. | No. Genera `estrategia/lanzamiento/`. |
 | Experimentos + North Star | `experiments.py` | Registro de experimentos con control y reporte semanal por producto. | El reporte se escribe a diario en `reports/growth/`. |
 
 ### 1.1 Journeys de ciclo de vida
@@ -87,7 +87,7 @@ Idiomas: TuIAlista 6 (es en pt fr de it), Last-Mile 12 (es en pt fr de zh ja ko 
 | Last-Mile | Agencias Shopify / Tiendanube / WooCommerce (MX, BR) y consultores de logística (MX) | Correo B2B a la cola con las mismas puertas (Brasil exige la evaluación de interés legítimo, `lia_url`). |
 | Yayika | Creadoras y redes de mujeres | **Solo formulario de solicitud.** Nunca correo ni mensajes en frío (candado B2C). |
 
-Sin comisión definida (`affiliate.commission_pct` / `recurring`) y sin `apply_url`, no se escribe a nadie. Los kits (`docs/socios/<proyecto>/<idioma>.md`) leen los términos de `growth.yaml`; lo que falta sale "por confirmar" y el kit queda marcado **BORRADOR**.
+Sin comisión definida (`affiliate.commission_pct` / `recurring`) y sin `apply_url`, no se escribe a nadie. Los kits (`estrategia/socios/<proyecto>/<idioma>.md`) leen los términos de `growth.yaml`; lo que falta sale "por confirmar" y el kit queda marcado **BORRADOR**.
 
 ### 1.4 Comparaciones
 
@@ -165,9 +165,9 @@ Nada de esto abre cuentas ni compra nada; lo haces tú cuando quieras.
 3. Cada 6 meses revisa precios de competidores y actualiza `as_of` (si no, se bloquean solas).
 
 ### 4.6 Lanzamiento
-Sigue `docs/lanzamiento/<proyecto>/checklist.md`. Fechas: Last-Mile piloto 14 ene 2027, México 9 feb, mundo 9 mar; Yayika web 1 feb (MX, US, CA, CH, AU) y 1 mar (UE, GB, CO, CL, PE), tiendas ~15 mar; TuIAlista: pon `launch.date` y regenera (`python scripts/growth.py docs`).
+Sigue `estrategia/lanzamiento/<proyecto>/checklist.md`. Fechas: Last-Mile piloto 14 ene 2027, México 9 feb, mundo 9 mar; Yayika web 1 feb (MX, US, CA, CH, AU) y 1 mar (UE, GB, CO, CL, PE), tiendas ~15 mar; TuIAlista: pon `launch.date` y regenera (`python scripts/growth.py docs`).
 
-> Ojo: si el repo de OrdinalMK sirve `docs/` con GitHub Pages, `docs/lanzamiento/` y `docs/socios/` quedarían visibles en la web. Los kits marcados BORRADOR no deberían estar públicos; si Pages está encendido, muévelos o exclúyelos antes de subir la rama.
+> Ojo: si el repo de OrdinalMK sirve `docs/` con GitHub Pages, `estrategia/lanzamiento/` y `estrategia/socios/` quedarían visibles en la web. Los kits marcados BORRADOR no deberían estar públicos; si Pages está encendido, muévelos o exclúyelos antes de subir la rama.
 
 ---
 

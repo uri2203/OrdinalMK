@@ -44,7 +44,7 @@ from engine.prospecting import compliance, suppression, icp as icp_mod
 from engine.prospecting.messages import banned_phrases, COUNTRY_LANG
 
 QUEUE_DIR = REPO_ROOT / "reports" / "growth" / "partners_queue"
-KIT_DIR = REPO_ROOT / "docs" / "socios"
+KIT_DIR = REPO_ROOT / "estrategia" / "socios"
 
 COLD = 'cold_b2b_gated'          # correo B2B con todas las puertas, solo a cola
 OPTIN = 'optin_only'             # solo canales donde la persona levanta la mano

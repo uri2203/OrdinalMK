@@ -16,7 +16,7 @@ Los límites de Product Hunt y de las tiendas se revisan en las pruebas. Para
 directorios usamos límites propios conservadores (corta <= 80, larga <= 750):
 revisa el formulario de cada uno al subir.
 
-Salida: docs/lanzamiento/<proyecto>/*.md
+Salida: estrategia/lanzamiento/<proyecto>/*.md
 Todo lo que dice cada texto sale de projects.yaml / growth.yaml: sin cifras
 de usuarios, testimonios, escasez ni promesas.
 """
@@ -31,7 +31,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from engine.growth.settings import growth_config, is_unset
 
-OUT_DIR = REPO_ROOT / "docs" / "lanzamiento"
+OUT_DIR = REPO_ROOT / "estrategia" / "lanzamiento"
 LIMITS = {'ph_tagline': 60, 'ph_description': 260, 'dir_short': 80, 'dir_long': 750,
           'aso_title': 30, 'aso_subtitle': 30, 'aso_keywords': 100, 'play_short': 80}
 
@@ -217,7 +217,7 @@ def checklist(project_id: str, gcfg: dict = None) -> list:
     L = gcfg.get('launch') or {}
     if project_id == 'tuialista':
         t0 = _d(L.get('date'))
-        rel = [(-21, 'Crear perfiles en G2, Capterra, GetApp, AlternativeTo y SaaSHub con docs/lanzamiento/tuialista/directorios.md (tú abres las cuentas).'),
+        rel = [(-21, 'Crear perfiles en G2, Capterra, GetApp, AlternativeTo y SaaSHub con estrategia/lanzamiento/tuialista/directorios.md (tú abres las cuentas).'),
                (-14, 'Pegar las URLs de G2 y Capterra en config/growth.yaml -> review_links (sin eso no se piden reseñas).'),
                (-14, 'Crear la página "coming soon" en Product Hunt con product-hunt.md.'),
                (-10, 'Doble opt-in en el registro del portal y links.unsubscribe / confirm_optin / portal / first_recipe en growth.yaml.'),

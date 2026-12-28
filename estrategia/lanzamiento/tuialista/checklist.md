@@ -2,7 +2,7 @@
 
 > Fecha de lanzamiento por confirmar (growth.yaml -> launch.date). Las tareas van en T-días.
 
-- [ ] **T-21** — Crear perfiles en G2, Capterra, GetApp, AlternativeTo y SaaSHub con docs/lanzamiento/tuialista/directorios.md (tú abres las cuentas).
+- [ ] **T-21** — Crear perfiles en G2, Capterra, GetApp, AlternativeTo y SaaSHub con estrategia/lanzamiento/tuialista/directorios.md (tú abres las cuentas).
 - [ ] **T-14** — Pegar las URLs de G2 y Capterra en config/growth.yaml -> review_links (sin eso no se piden reseñas).
 - [ ] **T-14** — Crear la página "coming soon" en Product Hunt con product-hunt.md.
 - [ ] **T-10** — Doble opt-in en el registro del portal y links.unsubscribe / confirm_optin / portal / first_recipe en growth.yaml.

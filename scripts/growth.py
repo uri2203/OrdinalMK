@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 OrdinalMK — Crecimiento (CLI). Nada de esto envía ni publica: encola, deja en
-revisión o escribe archivos .md. Ver docs/CRECIMIENTO.md.
+revisión o escribe archivos .md. Ver estrategia/CRECIMIENTO.md.
 
   python scripts/growth.py status [proyecto]                 qué falta configurar
   python scripts/growth.py lifecycle plan|run <proyecto> [--now ISO]
@@ -13,7 +13,7 @@ revisión o escribe archivos .md. Ver docs/CRECIMIENTO.md.
   python scripts/growth.py launch <proyecto|all>
   python scripts/growth.py exp list|add|update|eval [--id ID] [--project P] [--hypothesis H] [--metric M] [--status S] [--result R]
   python scripts/growth.py northstar <proyecto|all>
-  python scripts/growth.py docs                              regenera docs/lanzamiento y docs/socios
+  python scripts/growth.py docs                              regenera estrategia/lanzamiento y estrategia/socios
 """
 
 import argparse

@@ -11,5 +11,5 @@ OrdinalMK — Ventas: el módulo que vende por Edgar sin que él prospecte ni ll
 Nada de este paquete envía correos. Todo lo que sale a un tercero sigue detrás
 de prospecting.send_enabled + preflight + compliance + suppression + guard +
 warmup (engine/prospecting/). Los proyectos B2C (Yayika) se rechazan en cada
-punto de entrada de outbound. Ver docs/VENTAS.md.
+punto de entrada de outbound. Ver estrategia/VENTAS.md.
 """
